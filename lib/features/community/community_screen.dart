@@ -243,7 +243,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
                           children: [
                             Row(
                               children: [
-                                CircleAvatar(radius: 17, backgroundColor: const Brand.surfaceRaised, child: Text(initial, style: const TextStyle(color: Brand.purple, fontWeight: FontWeight.w800))),
+                                CircleAvatar(radius: 17, backgroundColor: Brand.surfaceRaised, child: Text(initial, style: const TextStyle(color: Brand.purple, fontWeight: FontWeight.w800))),
                                 const SizedBox(width: 9),
                                 Expanded(child: Text(displayName, style: const TextStyle(fontWeight: FontWeight.w800))),
                                 Text(when, style: const TextStyle(color: Brand.muted, fontSize: 10)),
