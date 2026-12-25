@@ -4,6 +4,9 @@ import 'package:intl/intl.dart';
 
 import '../../core/brand.dart';
 import '../../core/firebase_services.dart';
+import '../discover/discover_screen.dart';
+import '../events/events_screen.dart';
+import '../opportunities/opportunities_screen.dart';
 
 class CommunityScreen extends StatefulWidget {
   const CommunityScreen({super.key});
@@ -74,13 +77,129 @@ class _CommunityScreenState extends State<CommunityScreen> {
         appBar: AppBar(title: const Text('TACIA community', style: TextStyle(fontWeight: FontWeight.w900))),
         body: Column(
           children: [
+            Container(
+              width: double.infinity,
+              margin: const EdgeInsets.fromLTRB(14, 12, 14, 2),
+              padding: const EdgeInsets.all(17),
+              decoration: BoxDecoration(
+                color: Brand.backgroundRaised,
+                borderRadius: BorderRadius.circular(17),
+                border: Border.all(color: Brand.border),
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 43,
+                    height: 43,
+                    decoration: BoxDecoration(
+                      color: Brand.deepPurple,
+                      borderRadius: BorderRadius.circular(13),
+                    ),
+                    child: const Icon(
+                      Icons.groups_2_outlined,
+                      color: Brand.purpleBright,
+                      size: 23,
+                    ),
+                  ),
+                  const SizedBox(width: 13),
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'THE TACIA COMMUNITY',
+                          style: TextStyle(
+                            color: Brand.purpleBright,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 1.1,
+                          ),
+                        ),
+                        SizedBox(height: 5),
+                        Text(
+                          'Connect. Share. Grow together.',
+                          style: TextStyle(
+                            color: Brand.text,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        SizedBox(height: 3),
+                        Text(
+                          'A space for talent, ideas and achievements.',
+                          style: TextStyle(
+                            color: Brand.muted,
+                            fontSize: 11,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(
+              height: 112,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                children: [
+                  _CommunityPathway(
+                    icon: Icons.explore_outlined,
+                    title: 'Discover talent',
+                    subtitle: 'Meet creators',
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const DiscoverScreen(),
+                      ),
+                    ),
+                  ),
+                  _CommunityPathway(
+                    icon: Icons.event_available_outlined,
+                    title: 'Events & activities',
+                    subtitle: 'Join programmes',
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const EventsScreen(),
+                      ),
+                    ),
+                  ),
+                  _CommunityPathway(
+                    icon: Icons.lightbulb_outline,
+                    title: 'Opportunities',
+                    subtitle: 'Grow your talent',
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const OpportunitiesScreen(),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
             Padding(
               padding: const EdgeInsets.all(14),
               child: Container(
                 padding: const EdgeInsets.all(13),
-                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), border: Border.all(color: Brand.border)),
+                decoration: BoxDecoration(color: Brand.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: Brand.border)),
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    const Row(
+                      children: [
+                        Icon(Icons.edit_note, color: Brand.purpleBright, size: 20),
+                        SizedBox(width: 8),
+                        Text(
+                          'Share with the community',
+                          style: TextStyle(
+                            color: Brand.text,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 13,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
                     TextField(
                       controller: _controller,
                       minLines: 2,
@@ -118,13 +237,13 @@ class _CommunityScreenState extends State<CommunityScreen> {
                       return Container(
                         margin: const EdgeInsets.only(bottom: 10),
                         padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(15), border: Border.all(color: Brand.border)),
+                        decoration: BoxDecoration(color: Brand.surface, borderRadius: BorderRadius.circular(15), border: Border.all(color: Brand.border)),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Row(
                               children: [
-                                CircleAvatar(radius: 17, backgroundColor: const Color(0xFFEDE5F7), child: Text(initial, style: const TextStyle(color: Brand.purple, fontWeight: FontWeight.w800))),
+                                CircleAvatar(radius: 17, backgroundColor: const Brand.surfaceRaised, child: Text(initial, style: const TextStyle(color: Brand.purple, fontWeight: FontWeight.w800))),
                                 const SizedBox(width: 9),
                                 Expanded(child: Text(displayName, style: const TextStyle(fontWeight: FontWeight.w800))),
                                 Text(when, style: const TextStyle(color: Brand.muted, fontSize: 10)),
@@ -134,7 +253,18 @@ class _CommunityScreenState extends State<CommunityScreen> {
                                     onSelected: (value) {
                                       if (value == 'delete') _deletePost(document.id);
                                     },
-                                    itemBuilder: (_) => const [PopupMenuItem(value: 'delete', child: Text('Delete update'))],
+                                    itemBuilder: (_) => const [
+                                      PopupMenuItem(
+                                        value: 'delete',
+                                        child: Row(
+                                          children: [
+                                            Icon(Icons.delete_outline, size: 18),
+                                            SizedBox(width: 9),
+                                            Text('Delete update'),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
                                   ),
                               ],
                             ),
@@ -151,4 +281,68 @@ class _CommunityScreenState extends State<CommunityScreen> {
           ],
         ),
       );
+}
+
+
+class _CommunityPathway extends StatelessWidget {
+  const _CommunityPathway({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 158,
+      margin: const EdgeInsets.only(right: 9),
+      decoration: BoxDecoration(
+        color: Brand.surface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: Brand.border),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(14),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(icon, color: Brand.purpleBright, size: 21),
+                const SizedBox(height: 8),
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Brand.text,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  subtitle,
+                  style: const TextStyle(
+                    color: Brand.muted,
+                    fontSize: 10,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

@@ -158,11 +158,27 @@ class _SignInScreenState extends State<SignInScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Center(
-                        child: Image.asset(
-                          'assets/brand/tacia_official_logo.jpg',
-                          height: 138,
+                        child: Container(
                           width: 138,
-                          errorBuilder: (_, __, ___) => const Icon(Icons.public, size: 70, color: Brand.purple),
+                          height: 138,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: const Color(0xFF120D1B),
+                            border: Border.all(color: Brand.purpleBright, width: 2),
+                          ),
+                          child: ClipOval(
+                            child: Image.asset(
+                              'assets/brand/tacia_official_logo.jpg',
+                              width: 134,
+                              height: 134,
+                              fit: BoxFit.contain,
+                              errorBuilder: (_, __, ___) => const Icon(
+                                Icons.public,
+                                size: 70,
+                                color: Brand.purple,
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                       const SizedBox(height: 18),

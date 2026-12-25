@@ -62,7 +62,7 @@ jobs:
               source, count = re.subn(r'(<manifest\b[^>]*>)', r'\1\n    <uses-permission android:name="android.permission.INTERNET" />', source, count=1)
               if count != 1:
                   raise SystemExit('Could not insert Android INTERNET permission.')
-          source = re.sub(r'android:label="[^"]*"', 'android:label="TACIA CONNECT"', source, count=1)
+          source = re.sub(r'android:label="[^"]*"', 'android:label="𝐓𝐀𝐂𝐈𝐀 𝐀𝐏𝐏"', source, count=1)
           manifest.write_text(source)
           ET.parse(manifest)
           if permission not in manifest.read_text():

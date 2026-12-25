@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/brand.dart';
 import '../../core/firebase_services.dart';
+import '../join/join_tacia_screen.dart';
 
 class AdminScreen extends StatefulWidget {
   const AdminScreen({super.key});
@@ -22,6 +23,13 @@ class _AdminScreenState extends State<AdminScreen> {
   final _opportunityCategory = TextEditingController();
   DateTime? _eventDate;
   bool _busy = false;
+  late final Future<bool> _adminAccessFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _adminAccessFuture = AppServices.isAdministrator();
+  }
 
   Future<void> _createEvent() async {
     if (_eventTitle.text.trim().length < 3 || _eventDescription.text.trim().isEmpty || _eventDate == null || _busy) {
@@ -132,12 +140,45 @@ class _AdminScreenState extends State<AdminScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) => FutureBuilder<bool>(
+        future: _adminAccessFuture,
+        builder: (context, access) {
+          if (access.connectionState != ConnectionState.done) {
+            return const Scaffold(
+              backgroundColor: Colors.black,
+              body: Center(
+                child: CircularProgressIndicator(color: Brand.purple),
+              ),
+            );
+          }
+
+          if (access.hasError || access.data != true) {
+            return Scaffold(
+              backgroundColor: Colors.black,
+              appBar: AppBar(title: const Text('Administrator access')),
+              body: const Center(
+                child: Padding(
+                  padding: EdgeInsets.all(28),
+                  child: Text(
+                    'Administrator access is required to open this dashboard.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Brand.muted, height: 1.5),
+                  ),
+                ),
+              ),
+            );
+          }
+
+          return _buildDashboard(context);
+        },
+      );
+
+  Widget _buildDashboard(BuildContext context) => Scaffold(
         appBar: AppBar(title: const Text('TACIA administration', style: TextStyle(fontWeight: FontWeight.w900))),
         body: ListView(
           padding: const EdgeInsets.all(18),
           children: [
-            const Text('Publish an event', style: TextStyle(fontSize: 19, color: Brand.deepPurple, fontWeight: FontWeight.w900)),
+            const Text('Publish an event', style: TextStyle(fontSize: 19, color: Brand.text, fontWeight: FontWeight.w900)),
             const SizedBox(height: 12),
             _input(_eventTitle, 'Event title'),
             _input(_eventDescription, 'Description', lines: 3),
@@ -147,7 +188,7 @@ class _AdminScreenState extends State<AdminScreen> {
             const SizedBox(height: 8),
             FilledButton(onPressed: _busy ? null : _createEvent, child: const Text('Publish event')),
             const Divider(height: 36),
-            const Text('Publish an opportunity', style: TextStyle(fontSize: 19, color: Brand.deepPurple, fontWeight: FontWeight.w900)),
+            const Text('Publish an opportunity', style: TextStyle(fontSize: 19, color: Brand.text, fontWeight: FontWeight.w900)),
             const SizedBox(height: 12),
             _input(_opportunityTitle, 'Opportunity title'),
             _input(_opportunityDescription, 'Description', lines: 3),
@@ -155,7 +196,62 @@ class _AdminScreenState extends State<AdminScreen> {
             _input(_opportunityDeadline, 'Deadline (e.g. 15 March 2027)'),
             FilledButton.tonal(onPressed: _busy ? null : _createOpportunity, child: const Text('Publish opportunity')),
             const Divider(height: 36),
-            const Text('Opportunity applications', style: TextStyle(fontSize: 19, color: Brand.deepPurple, fontWeight: FontWeight.w900)),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: const Color(0xFF171020),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: Brand.border),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Row(
+                    children: [
+                      Icon(Icons.assignment_ind_outlined, color: Brand.purpleBright),
+                      SizedBox(width: 9),
+                      Expanded(
+                        child: Text(
+                          'JOIN TACIA applications',
+                          style: TextStyle(
+                            color: Brand.text,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Review applications from participants, mentors, volunteers, partners, sponsors and TACIA clubs. View applicant details and update application decisions.',
+                    style: TextStyle(
+                      color: Brand.muted,
+                      fontSize: 12,
+                      height: 1.5,
+                    ),
+                  ),
+                  const SizedBox(height: 13),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const AdminTaciaApplicationsScreen(),
+                          ),
+                        );
+                      },
+                      icon: const Icon(Icons.people_alt_outlined),
+                      label: const Text('Review JOIN TACIA applications'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const Divider(height: 36),
+            const Text('Opportunity applications', style: TextStyle(fontSize: 19, color: Brand.text, fontWeight: FontWeight.w900)),
             const SizedBox(height: 8),
             StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
               stream: AppServices.opportunities.orderBy('createdAt', descending: true).limit(30).snapshots(),
@@ -208,7 +304,7 @@ class _AdminScreenState extends State<AdminScreen> {
               },
             ),
             const Divider(height: 36),
-            const Text('Community moderation', style: TextStyle(fontSize: 19, color: Brand.deepPurple, fontWeight: FontWeight.w900)),
+            const Text('Community moderation', style: TextStyle(fontSize: 19, color: Brand.text, fontWeight: FontWeight.w900)),
             const SizedBox(height: 8),
             StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
               stream: AppServices.posts.orderBy('createdAt', descending: true).limit(50).snapshots(),

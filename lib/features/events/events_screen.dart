@@ -57,9 +57,72 @@ class EventsScreen extends StatelessWidget {
             if (snapshot.data!.docs.isEmpty) return const _EmptyEvents();
             return ListView.builder(
               padding: const EdgeInsets.all(16),
-              itemCount: snapshot.data!.docs.length,
+              itemCount: snapshot.data!.docs.length + 1,
               itemBuilder: (context, index) {
-                final document = snapshot.data!.docs[index];
+                if (index == 0) {
+                  return Container(
+                    margin: const EdgeInsets.only(bottom: 17),
+                    padding: const EdgeInsets.all(18),
+                    decoration: BoxDecoration(
+                      color: Brand.backgroundRaised,
+                      borderRadius: BorderRadius.circular(17),
+                      border: Border.all(color: Brand.border),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 44,
+                          height: 44,
+                          decoration: BoxDecoration(
+                            color: Brand.deepPurple,
+                            borderRadius: BorderRadius.circular(13),
+                          ),
+                          child: const Icon(
+                            Icons.event_available_outlined,
+                            color: Brand.purpleBright,
+                            size: 23,
+                          ),
+                        ),
+                        const SizedBox(width: 13),
+                        const Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'TACIA EVENTS & PROGRAMMES',
+                                style: TextStyle(
+                                  color: Brand.purpleBright,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: .9,
+                                ),
+                              ),
+                              SizedBox(height: 5),
+                              Text(
+                                'Discover. Participate. Excel.',
+                                style: TextStyle(
+                                  color: Brand.text,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              SizedBox(height: 3),
+                              Text(
+                                'Explore activities and reserve your place.',
+                                style: TextStyle(
+                                  color: Brand.muted,
+                                  fontSize: 11,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+
+                final document = snapshot.data!.docs[index - 1];
                 final data = document.data();
                 final rawDate = data['startAt'];
                 final date = rawDate is Timestamp ? DateFormat('d MMM yyyy · HH:mm').format(rawDate.toDate()) : 'Date to be announced';
@@ -68,17 +131,71 @@ class EventsScreen extends StatelessWidget {
                 return Container(
                   margin: const EdgeInsets.only(bottom: 13),
                   padding: const EdgeInsets.all(17),
-                  decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(17), border: Border.all(color: Brand.border)),
+                  decoration: BoxDecoration(color: Brand.surface, borderRadius: BorderRadius.circular(17), border: Border.all(color: Brand.border)),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(_string(data['type']).isEmpty ? 'TACIA PROGRAMME' : _string(data['type']).toUpperCase(), style: const TextStyle(color: Brand.red, fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: .7)),
-                      const SizedBox(height: 8),
-                      Text(title, style: const TextStyle(fontSize: 19, color: Brand.deepPurple, fontWeight: FontWeight.w900)),
+                      Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                            decoration: BoxDecoration(
+                              color: Brand.deepPurple,
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Text(
+                              _string(data['type']).isEmpty
+                                  ? 'TACIA PROGRAMME'
+                                  : _string(data['type']).toUpperCase(),
+                              style: const TextStyle(
+                                color: Brand.purpleBright,
+                                fontSize: 9,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: .6,
+                              ),
+                            ),
+                          ),
+                          const Spacer(),
+                          const Icon(
+                            Icons.arrow_outward_rounded,
+                            color: Brand.muted,
+                            size: 16,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      Text(title, style: const TextStyle(fontSize: 19, color: Brand.text, fontWeight: FontWeight.w900)),
                       const SizedBox(height: 7),
                       Text(_string(data['description']), style: const TextStyle(color: Brand.muted, height: 1.5)),
                       const SizedBox(height: 13),
-                      Row(children: [const Icon(Icons.calendar_today_outlined, size: 15, color: Brand.purple), const SizedBox(width: 7), Text(date, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700))]),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+                        decoration: BoxDecoration(
+                          color: Brand.backgroundRaised,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: Brand.border),
+                        ),
+                        child: Row(
+                          children: [
+                            const Icon(
+                              Icons.calendar_month_outlined,
+                              size: 18,
+                              color: Brand.purpleBright,
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                date,
+                                style: const TextStyle(
+                                  color: Brand.text,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                       if (location.isNotEmpty) ...[
                         const SizedBox(height: 7),
                         Row(children: [const Icon(Icons.location_on_outlined, size: 15, color: Brand.purple), const SizedBox(width: 7), Expanded(child: Text(location, style: const TextStyle(fontSize: 12, color: Brand.muted)))]),

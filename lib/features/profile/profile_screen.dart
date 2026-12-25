@@ -4,6 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../join/join_tacia_screen.dart';
 import '../../core/brand.dart';
 import '../../core/firebase_services.dart';
 import '../../core/secure_storage_image.dart';
@@ -173,7 +174,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('My profile', style: TextStyle(fontWeight: FontWeight.w900)),
-        actions: [IconButton(tooltip: 'Sign out', onPressed: () => AppServices.auth.signOut(), icon: const Icon(Icons.logout))],
+        actions: [
+          IconButton(tooltip: 'My applications', onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const MyTaciaApplicationsScreen())), icon: const Icon(Icons.assignment_outlined)),
+          IconButton(tooltip: 'Sign out', onPressed: () => AppServices.auth.signOut(), icon: const Icon(Icons.logout)),
+        ],
       ),
       body: StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
         stream: AppServices.users.doc(user.uid).snapshots(),
@@ -187,42 +191,249 @@ class _ProfileScreenState extends State<ProfileScreen> {
               if (talentSnapshot.hasError) return const Center(child: Text('Your talent profile could not be loaded.'));
               if (!talentSnapshot.hasData) return const Center(child: CircularProgressIndicator());
               _hydrate(profile, talentSnapshot.data!.data() ?? <String, dynamic>{});
+              final talentData = talentSnapshot.data!.data() ?? <String, dynamic>{};
+              final isPublished = talentData['status'] == 'published';
+
               return ListView(
-            padding: const EdgeInsets.all(18),
-            children: [
-              Center(
-                child: Column(
-                  children: [
-                    GestureDetector(
-                      onTap: _uploading ? null : _pickPhoto,
-                      child: CircleAvatar(
-                        radius: 46,
-                        backgroundColor: const Color(0xFFEDE5F7),
-                        child: _uploading
-                            ? const CircularProgressIndicator()
-                            : _photoPath == null
-                                ? const Icon(Icons.add_a_photo_outlined, color: Brand.purple, size: 28)
-                                : ClipOval(
-                                    child: SecureStorageImage(
-                                      path: _photoPath,
-                                      width: 92,
-                                      height: 92,
-                                      placeholder: const Icon(Icons.person_outline, color: Brand.purple, size: 30),
-                                    ),
-                                  ),
-                      ),
+                padding: const EdgeInsets.fromLTRB(17, 15, 17, 35),
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(19),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF100D19),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: Brand.border),
                     ),
-                    const SizedBox(height: 8),
-                    const Text('Tap to add a profile photograph', style: TextStyle(color: Brand.muted, fontSize: 11)),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 22),
-              _field(_name, 'Full name'),
-              _field(_headline, 'Talent headline (e.g. Dancer and choreographer)'),
-              _field(_categories, 'Talent categories (comma separated)'),
-              _field(_location, 'City, country'),
-              _field(_bio, 'About your talent', lines: 4),
+                    child: Column(
+                      children: [
+                        Row(
+                          children: [
+                            const Expanded(
+                              child: Text(
+                                'YOUR TACIA IDENTITY',
+                                style: TextStyle(
+                                  color: Brand.purpleBright,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 1.2,
+                                ),
+                              ),
+                            ),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 6,
+                              ),
+                              decoration: BoxDecoration(
+                                color: isPublished
+                                    ? const Color(0xFF193126)
+                                    : Brand.surfaceRaised,
+                                borderRadius: BorderRadius.circular(20),
+                                border: Border.all(
+                                  color: isPublished
+                                      ? const Color(0xFF315C46)
+                                      : Brand.border,
+                                ),
+                              ),
+                              child: Text(
+                                isPublished ? 'PUBLISHED' : 'NOT PUBLISHED',
+                                style: TextStyle(
+                                  color: isPublished
+                                      ? const Color(0xFF91D8AC)
+                                      : Brand.muted,
+                                  fontSize: 9,
+                                  fontWeight: FontWeight.w900,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 20),
+                        GestureDetector(
+                          onTap: _uploading ? null : _pickPhoto,
+                          child: Container(
+                            padding: const EdgeInsets.all(4),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: Brand.purpleBright,
+                                width: 1.5,
+                              ),
+                            ),
+                            child: CircleAvatar(
+                              radius: 43,
+                              backgroundColor: Brand.surfaceRaised,
+                              child: _uploading
+                                  ? const CircularProgressIndicator()
+                                  : _photoPath == null
+                                      ? const Icon(
+                                          Icons.add_a_photo_outlined,
+                                          color: Brand.purpleBright,
+                                          size: 27,
+                                        )
+                                      : ClipOval(
+                                          child: SecureStorageImage(
+                                            path: _photoPath,
+                                            width: 86,
+                                            height: 86,
+                                            placeholder: const Icon(
+                                              Icons.person_outline,
+                                              color: Brand.purple,
+                                              size: 30,
+                                            ),
+                                          ),
+                                        ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 11),
+                        ListenableBuilder(
+                          listenable: Listenable.merge([_name, _headline]),
+                          builder: (context, child) {
+                            return Column(
+                              children: [
+                                Text(
+                                  _name.text.trim().isEmpty
+                                      ? 'Your name'
+                                      : _name.text.trim(),
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    color: Brand.text,
+                                    fontSize: 19,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
+                                const SizedBox(height: 5),
+                                Text(
+                                  _headline.text.trim().isEmpty
+                                      ? 'Build your professional talent identity'
+                                      : _headline.text.trim(),
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    color: Brand.muted,
+                                    fontSize: 11,
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+                        const SizedBox(height: 9),
+                        const Text(
+                          'Tap your photograph to change it',
+                          style: TextStyle(
+                            color: Brand.muted,
+                            fontSize: 10,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 25),
+                  const _ProfileSectionHeading(
+                    title: 'PERSONAL INFORMATION',
+                    subtitle: 'How other TACIA members identify you.',
+                  ),
+                  const SizedBox(height: 13),
+                  _field(_name, 'Full name'),
+                  _field(_location, 'City, country'),
+                  const SizedBox(height: 12),
+                  const _ProfileSectionHeading(
+                    title: 'YOUR TALENT PROFILE',
+                    subtitle: 'Show the community what you do and what you offer.',
+                  ),
+                  const SizedBox(height: 13),
+                  _field(
+                    _headline,
+                    'Professional headline',
+                  ),
+                  Builder(
+                    builder: (context) {
+                      const options = [
+                        'Creative Arts',
+                        'Intellectual Development',
+                        'Sports',
+                        'Science & Innovation',
+                        'Mentorship',
+                        'Capacity Building',
+                        'Talent Development',
+                        'Community Development',
+                      ];
+
+                      final selected = _categories.text
+                          .split(',')
+                          .map((value) => value.trim())
+                          .where((value) => value.isNotEmpty)
+                          .toSet();
+
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'SELECT YOUR TALENT AREAS',
+                            style: TextStyle(
+                              color: Brand.muted,
+                              fontSize: 10,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 0.8,
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 3,
+                            children: options.map((category) {
+                              final isSelected = selected.contains(category);
+
+                              return ChoiceChip(
+                                label: Text(category),
+                                selected: isSelected,
+                                onSelected: (value) {
+                                  setState(() {
+                                    if (value) {
+                                      selected.add(category);
+                                    } else {
+                                      selected.remove(category);
+                                    }
+                                    _categories.text =
+                                        selected.join(', ');
+                                  });
+                                },
+                                selectedColor: Brand.deepPurple,
+                                backgroundColor: Brand.surface,
+                                side: BorderSide(
+                                  color: isSelected
+                                      ? Brand.purpleBright
+                                      : Brand.border,
+                                ),
+                                labelStyle: TextStyle(
+                                  color: isSelected
+                                      ? Brand.text
+                                      : Brand.muted,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                showCheckmark: true,
+                                checkmarkColor: Brand.text,
+                              );
+                            }).toList(),
+                          ),
+                          const SizedBox(height: 10),
+                          TextField(
+                            controller: _categories,
+                            onChanged: (_) => setState(() {}),
+                            decoration: const InputDecoration(
+                              labelText: 'Your categories',
+                              hintText: 'Add custom categories separated by commas',
+                              helperText: 'You can select areas above or type your own.',
+                            ),
+                          ),
+                          const SizedBox(height: 5),
+                        ],
+                      );
+                    },
+                  ),
+                  _field(_bio, 'About your talent', lines: 4),
               const SizedBox(height: 14),
               SizedBox(
                 height: 50,
@@ -258,3 +469,41 @@ Widget _field(TextEditingController controller, String label, {int lines = 1}) =
         decoration: InputDecoration(labelText: label),
       ),
     );
+
+
+class _ProfileSectionHeading extends StatelessWidget {
+  const _ProfileSectionHeading({
+    required this.title,
+    required this.subtitle,
+  });
+
+  final String title;
+  final String subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: const TextStyle(
+            color: Brand.purpleBright,
+            fontSize: 10,
+            fontWeight: FontWeight.w900,
+            letterSpacing: 1.1,
+          ),
+        ),
+        const SizedBox(height: 5),
+        Text(
+          subtitle,
+          style: const TextStyle(
+            color: Brand.muted,
+            fontSize: 11,
+            height: 1.45,
+          ),
+        ),
+      ],
+    );
+  }
+}

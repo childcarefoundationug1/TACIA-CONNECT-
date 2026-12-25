@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:video_player/video_player.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -22,6 +23,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     _controller = VideoPlayerController.asset(
       'assets/brand/tacia_connect_reveal.mp4',
     );
@@ -68,6 +70,7 @@ class _SplashScreenState extends State<SplashScreen> {
     _fallbackTimer?.cancel();
     _controller.removeListener(_watchPlayback);
     _controller.dispose();
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     super.dispose();
   }
 
@@ -76,32 +79,51 @@ class _SplashScreenState extends State<SplashScreen> {
     return Scaffold(
       backgroundColor: Colors.black,
       body: SizedBox.expand(
-        child: Center(
-          child: _ready
-              ? FittedBox(
-                  fit: BoxFit.contain,
-                  child: SizedBox(
-                    width: _controller.value.size.width,
-                    height: _controller.value.size.height,
-                    child: VideoPlayer(_controller),
-                  ),
-                )
-              : _failed
-                  ? Image.asset(
-                      'assets/brand/tacia_official_logo.jpg',
-                      width: 220,
-                      height: 220,
-                      fit: BoxFit.contain,
-                    )
-                  : const SizedBox(
-                      width: 28,
-                      height: 28,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: Color(0xFF8D27FF),
-                      ),
+        child: _ready
+            ? ClipRect(
+                child: SizedBox.expand(
+                  child: FittedBox(
+                    fit: BoxFit.cover,
+                    clipBehavior: Clip.hardEdge,
+                    child: SizedBox(
+                      width: _controller.value.size.width,
+                      height: _controller.value.size.height,
+                      child: VideoPlayer(_controller),
                     ),
-        ),
+                  ),
+                ),
+              )
+            : Center(
+                child: _failed
+                    ? Container(
+                        width: 220,
+                        height: 220,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: const Color(0xFF120D1B),
+                          border: Border.all(
+                            color: const Color(0xFF7650A8),
+                            width: 2,
+                          ),
+                        ),
+                        child: ClipOval(
+                          child: Image.asset(
+                            'assets/brand/tacia_official_logo.jpg',
+                            width: 216,
+                            height: 216,
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+                      )
+                    : const SizedBox(
+                        width: 28,
+                        height: 28,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Color(0xFF8D27FF),
+                        ),
+                      ),
+              ),
       ),
     );
   }
