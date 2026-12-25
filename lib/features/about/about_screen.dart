@@ -318,13 +318,13 @@ class AboutScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                const Text(
                   'During its engagements, TACIA draws inspiration from '
                   'role models and professionals whose knowledge, experience '
                   'and achievements can encourage young people to pursue '
                   'their abilities.',
                 ),
-                SizedBox(height: 15),
+                const SizedBox(height: 15),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,

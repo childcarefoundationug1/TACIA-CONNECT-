@@ -45,7 +45,7 @@ abstract final class Brand {
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: surface,
-        indicatorColor: purple.withOpacity(.22),
+        indicatorColor: purple.withValues(alpha: .22),
         elevation: 0,
         labelTextStyle: WidgetStateProperty.resolveWith((states) =>
           TextStyle(
@@ -98,7 +98,7 @@ abstract final class Brand {
       ),
       chipTheme: ChipThemeData(
         backgroundColor: surfaceRaised,
-        selectedColor: purple.withOpacity(.28),
+        selectedColor: purple.withValues(alpha: .28),
         disabledColor: surface,
         side: const BorderSide(color: border),
         labelStyle: const TextStyle(color: text, fontWeight: FontWeight.w600),
