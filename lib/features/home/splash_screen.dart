@@ -83,8 +83,8 @@ class _SplashScreenState extends State<SplashScreen> {
             ? ClipRect(
                 child: SizedBox.expand(
                   child: FittedBox(
-                    fit: BoxFit.cover,
-                    clipBehavior: Clip.hardEdge,
+                    fit: BoxFit.contain,
+                    clipBehavior: Clip.none,
                     child: SizedBox(
                       width: _controller.value.size.width,
                       height: _controller.value.size.height,
