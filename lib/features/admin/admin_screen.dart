@@ -180,7 +180,10 @@ class _AdminScreenState extends State<AdminScreen> {
                             if (applicationSnapshot.data!.docs.isEmpty) return const ListTile(title: Text('No applications yet.', style: TextStyle(color: Brand.muted)));
                             return Column(
                               children: applicationSnapshot.data!.docs.map((application) {
-                                final status = applicationData['status'] is String ? applicationData['status'] as String : 'submitted';
+                                final applicationData = application.data();
+                                final status = applicationData['status'] is String
+                                    ? applicationData['status'] as String
+                                    : 'submitted';
                                 return ListTile(
                                   dense: true,
                                   title: Text('Member ${application.id}', maxLines: 1, overflow: TextOverflow.ellipsis),
