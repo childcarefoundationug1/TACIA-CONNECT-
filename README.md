@@ -7,7 +7,7 @@ TACIA CONNECT is a Flutter and Firebase Android application for TACIA INITIATIVE
 
 ## Included application capabilities
 
-- Original supplied TACIA logo-reveal GIF preserved as the launch and sign-in brand asset.
+- Original, unmodified TACIA organisational logo used inside the app for sign-in and fallback branding.
 - Firebase email/password registration, sign-in and password reset.
 - Private member profile creation and editing.
 - Member talent profiles with categories, headline, location, biography and profile photograph.
@@ -94,3 +94,14 @@ The development phone does not need a local Flutter toolchain when using the Git
 - Establish administrator onboarding, least-privilege access, audit trails and account recovery.
 
 Do not mark an item production-ready solely because its screen or Firebase collection exists.
+
+
+## TACIA branding and launch animation
+
+The original, unmodified organisational logo supplied by TACIA is used inside the app at `assets/brand/tacia_official_logo.jpg`. The selected glossy circular purple emblem at `assets/brand/tacia_connect_logo.png` is used exclusively for the Android launcher icon. The app plays the supplied `assets/brand/tacia_connect_reveal.mp4` once at launch, then opens authentication. The previous GIF animation is no longer referenced by the active app.
+
+The Android CI workflow runs `dart run flutter_launcher_icons` after dependency resolution to generate launcher icon resources.
+
+## Firebase account setup troubleshooting
+
+Email/password registration requires the Email/Password provider to be enabled in Firebase Authentication. After Firebase Authentication creates a user, TACIA creates that user's private Firestore profile document. A Firestore `permission-denied` error at this stage means the deployed Firestore rules do not permit the owner to create `/users/{uid}` (or the supplied rules have not yet been deployed). The app reports Firebase Authentication errors separately from Firestore profile-creation errors. The registration flow treats the display-name update as best-effort so a failure there does not falsely imply that Firebase did not create the account. The authenticated gate then creates or retries the member profile. The actual cause of a live registration failure must still be confirmed from its Firebase error code and project configuration; source changes alone cannot enable Firebase providers or deploy Firestore rules.

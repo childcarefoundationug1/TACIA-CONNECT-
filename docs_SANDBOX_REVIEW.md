@@ -2,7 +2,7 @@
 
 ## Work completed
 
-This review and source update was performed against the uploaded `TACIA_CONNECT_COMPLETE_SOURCE_REVISED.zip` archive. The original `assets/brand/tacia_logo_reveal.gif` was preserved byte-for-byte.
+This review and source update was performed against the uploaded `TACIA_CONNECT_COMPLETE_SOURCE_REVISED.zip` archive. The original, unmodified TACIA organisational logo is used inside the app. The glossy circular logo is launcher-only. The supplied MP4 is the sole launch animation; the previous GIF was removed from the active project.
 
 ### Application source
 - Made authentication profile preparation stateful and cached per UID so the profile-creation future is not restarted on every widget rebuild.

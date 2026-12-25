@@ -1,33 +1,108 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:video_player/video_player.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key, required this.next});
+
   final Widget next;
+
   @override
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  Timer? timer;
+  late final VideoPlayerController _controller;
+  Timer? _fallbackTimer;
+  bool _ready = false;
+  bool _failed = false;
+  bool _navigated = false;
+
   @override
   void initState() {
     super.initState();
-    timer = Timer(const Duration(milliseconds: 3200), () {
-      if (mounted) Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => widget.next));
-    });
+    _controller = VideoPlayerController.asset(
+      'assets/brand/tacia_connect_reveal.mp4',
+    );
+    _initializeAnimation();
   }
+
+  Future<void> _initializeAnimation() async {
+    try {
+      await _controller.initialize();
+      if (!mounted) return;
+      _controller.addListener(_watchPlayback);
+      await _controller.setLooping(false);
+      await _controller.setVolume(1);
+      setState(() => _ready = true);
+      await _controller.play();
+    } catch (error) {
+      debugPrint('TACIA intro animation failed: $error');
+      if (!mounted) return;
+      setState(() => _failed = true);
+      _fallbackTimer = Timer(const Duration(seconds: 3), _continue);
+    }
+  }
+
+  void _watchPlayback() {
+    if (!_controller.value.isInitialized) return;
+    if (_controller.value.hasError) {
+      debugPrint('TACIA intro playback error: ${_controller.value.errorDescription}');
+      _continue();
+      return;
+    }
+    if (_controller.value.isCompleted) _continue();
+  }
+
+  void _continue() {
+    if (!mounted || _navigated) return;
+    _navigated = true;
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(builder: (_) => widget.next),
+    );
+  }
+
   @override
-  void dispose() { timer?.cancel(); super.dispose(); }
+  void dispose() {
+    _fallbackTimer?.cancel();
+    _controller.removeListener(_watchPlayback);
+    _controller.dispose();
+    super.dispose();
+  }
+
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: const Color(0xFF09060F),
-    body: Center(
-      child: Padding(
-        padding: const EdgeInsets.all(28),
-        child: Image.asset('assets/brand/tacia_logo_reveal.gif', fit: BoxFit.contain,
-          errorBuilder: (_, __, ___) => const Text('TACIA', style: TextStyle(color: Colors.white, fontSize: 42, fontWeight: FontWeight.w900, letterSpacing: 5))),
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      body: SizedBox.expand(
+        child: Center(
+          child: _ready
+              ? FittedBox(
+                  fit: BoxFit.contain,
+                  child: SizedBox(
+                    width: _controller.value.size.width,
+                    height: _controller.value.size.height,
+                    child: VideoPlayer(_controller),
+                  ),
+                )
+              : _failed
+                  ? Image.asset(
+                      'assets/brand/tacia_official_logo.jpg',
+                      width: 220,
+                      height: 220,
+                      fit: BoxFit.contain,
+                    )
+                  : const SizedBox(
+                      width: 28,
+                      height: 28,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Color(0xFF8D27FF),
+                      ),
+                    ),
+        ),
       ),
-    ),
-  );
+    );
+  }
 }

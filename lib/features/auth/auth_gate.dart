@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/brand.dart';
@@ -25,6 +26,28 @@ class _AuthGateState extends State<AuthGate> {
     return _profileFuture!;
   }
 
+  void _retryProfile() {
+    setState(() {
+      _profileUid = null;
+      _profileFuture = null;
+    });
+  }
+
+  String _profileErrorMessage(Object? error) {
+    if (error is FirebaseException) {
+      debugPrint('TACIA profile setup failed [${error.plugin}/${error.code}]: ${error.message}');
+      if (error.code == 'permission-denied') {
+        return 'Your TACIA account has been created, but the database refused to save your member profile. The TACIA administrator must check that the Firestore security rules for this project have been deployed. Once corrected, tap Retry profile setup.';
+      }
+      if (error.code == 'unavailable' || error.code == 'deadline-exceeded') {
+        return 'Your TACIA account has been created, but the database is not reachable. Check your internet connection, then tap Retry profile setup.';
+      }
+      return 'Your TACIA account has been created, but profile setup failed (${error.code}). Please retry or contact the TACIA administrator.';
+    }
+    debugPrint('TACIA profile setup failed: $error');
+    return 'Your TACIA account has been created, but TACIA could not finish setting up your member profile. Check your connection and retry.';
+  }
+
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<User?>(
@@ -48,9 +71,11 @@ class _AuthGateState extends State<AuthGate> {
           builder: (context, profileSnapshot) {
             if (profileSnapshot.hasError) {
               return _AuthProblem(
-                message: 'Your member profile could not be prepared. Check your connection and try again.',
-                actionLabel: 'Return to sign in',
-                onAction: () => AppServices.auth.signOut(),
+                message: _profileErrorMessage(profileSnapshot.error),
+                actionLabel: 'Retry profile setup',
+                onAction: _retryProfile,
+                secondaryLabel: 'Sign out',
+                onSecondary: () => AppServices.auth.signOut(),
               );
             }
             if (profileSnapshot.connectionState != ConnectionState.done) {
@@ -69,15 +94,25 @@ class _LoadingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
+        backgroundColor: Colors.black,
+        body: Center(child: CircularProgressIndicator(color: Brand.purple)),
       );
 }
 
 class _AuthProblem extends StatelessWidget {
-  const _AuthProblem({required this.message, this.actionLabel, this.onAction});
+  const _AuthProblem({
+    required this.message,
+    this.actionLabel,
+    this.onAction,
+    this.secondaryLabel,
+    this.onSecondary,
+  });
+
   final String message;
   final String? actionLabel;
   final VoidCallback? onAction;
+  final String? secondaryLabel;
+  final VoidCallback? onSecondary;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -94,6 +129,8 @@ class _AuthProblem extends StatelessWidget {
                   const SizedBox(height: 18),
                   FilledButton(onPressed: onAction, child: Text(actionLabel ?? 'Continue')),
                 ],
+                if (onSecondary != null)
+                  TextButton(onPressed: onSecondary, child: Text(secondaryLabel ?? 'Cancel')),
               ],
             ),
           ),

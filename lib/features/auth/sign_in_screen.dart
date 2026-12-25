@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/brand.dart';
@@ -37,9 +38,20 @@ class _SignInScreenState extends State<SignInScreen> {
         );
         final user = credential.user;
         if (user != null) {
-          await user.updateDisplayName(_name.text.trim());
-          await user.reload();
-          await AppServices.ensureProfile(AppServices.auth.currentUser ?? user, name: _name.text.trim());
+          final memberName = _name.text.trim();
+          // A display-name update is helpful but must not make an already
+          // created Firebase account look like registration itself failed.
+          try {
+            await user.updateDisplayName(memberName);
+          } on FirebaseAuthException catch (error) {
+            debugPrint('TACIA display-name update failed [${error.code}]: ${error.message}');
+          }
+          // The AuthGate also calls ensureProfile. Its transaction makes this
+          // safe and prevents duplicate profile documents during auth changes.
+          await AppServices.ensureProfile(
+            AppServices.auth.currentUser ?? user,
+            name: memberName,
+          );
         }
       } else {
         await AppServices.auth.signInWithEmailAndPassword(
@@ -49,8 +61,22 @@ class _SignInScreenState extends State<SignInScreen> {
       }
     } on FirebaseAuthException catch (error) {
       if (mounted) setState(() => _message = _friendlyAuthError(error));
-    } catch (_) {
-      if (mounted) setState(() => _message = 'We could not complete that request. Check your connection and try again.');
+    } on FirebaseException catch (error) {
+      debugPrint('TACIA Firebase operation failed [${error.plugin}/${error.code}]: ${error.message}');
+      if (mounted) {
+        setState(() {
+          _message = error.code == 'permission-denied'
+              ? 'Your sign-in may have succeeded, but TACIA could not save your member profile. The database denied access. The TACIA administrator must verify that the Firestore security rules are deployed.'
+              : error.code == 'unavailable' || error.code == 'deadline-exceeded'
+                  ? 'TACIA could not reach its database. Check your internet connection and try again.'
+                  : 'TACIA could not finish setting up your account (${error.code}). Please try again or contact the administrator.';
+        });
+      }
+    } catch (error, stackTrace) {
+      debugPrint('TACIA account operation failed: $error\n$stackTrace');
+      if (mounted) {
+        setState(() => _message = 'TACIA could not complete account setup. Please check your connection. If this continues, contact the TACIA administrator.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -68,12 +94,19 @@ class _SignInScreenState extends State<SignInScreen> {
       case 'wrong-password':
       case 'invalid-credential':
         return 'The email address or password is incorrect.';
+      case 'operation-not-allowed':
+        return 'Email and password registration is not enabled for TACIA yet. Please contact the TACIA administrator.';
       case 'too-many-requests':
         return 'Too many attempts. Please wait a moment and try again.';
       case 'network-request-failed':
         return 'A network connection is required. Check your internet and try again.';
+      case 'internal-error':
+        return 'Firebase Authentication returned an internal error. Please try again; if it continues, contact the TACIA administrator.';
+      case 'app-not-authorized':
+      case 'configuration-not-found':
+        return 'This TACIA app is not fully authorized in Firebase. The administrator must verify the Android app configuration.';
       default:
-        return 'Authentication could not be completed. Please try again.';
+        return 'Authentication could not be completed (Firebase: ${error.code}). Please try again. If it continues, share this error code with the TACIA administrator.';
     }
   }
 
@@ -127,8 +160,9 @@ class _SignInScreenState extends State<SignInScreen> {
                     children: [
                       Center(
                         child: Image.asset(
-                          'assets/brand/tacia_logo_reveal.gif',
-                          height: 118,
+                          'assets/brand/tacia_official_logo.jpg',
+                          height: 138,
+                          width: 138,
                           errorBuilder: (_, __, ___) => const Icon(Icons.public, size: 70, color: Brand.purple),
                         ),
                       ),

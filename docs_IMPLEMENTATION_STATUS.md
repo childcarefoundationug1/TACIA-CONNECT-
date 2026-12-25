@@ -2,7 +2,10 @@
 
 ## Implemented in this source package
 - [x] Flutter application structure and TACIA brand palette
-- [x] Original supplied logo-reveal GIF preserved
+- [x] Original, unmodified TACIA organisational logo used inside the app
+- [x] User-selected glossy circular TACIA logo reserved exclusively for the Android launcher icon
+- [x] User-supplied 8-second TACIA Africa logo-reveal MP4 integrated as the one-time launch animation
+- [x] Authentication/profile setup errors distinguish Firebase Auth failures from Firestore permission and connectivity failures; display-name update is best-effort
 - [x] Firebase email/password registration, sign-in and password reset
 - [x] Transaction-based member profile creation with registration-name race handling
 - [x] Member profile editing and talent profile publication
@@ -20,6 +23,8 @@
 - [x] Basic automated tests for the TACIA brand system
 
 ## Not yet implemented or production-verified
+- [ ] Verify Email/Password provider is enabled in Firebase Authentication
+- [ ] Verify the Firestore database exists and deploy/test the supplied Firestore rules before member profile writes can succeed
 - [ ] Firebase Authentication, Firestore and Storage service configuration verified end-to-end in the live project
 - [ ] Firestore and Storage rules tested in Firebase Emulator Suite and deployed to the live project
 - [ ] Administrator custom claims provisioned and tested from a trusted Admin SDK environment

@@ -37,7 +37,7 @@ class SetupRequiredScreen extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(28),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Image.asset('assets/brand/tacia_logo_reveal.gif', height: 130, errorBuilder: (_, __, ___) => const Icon(Icons.public, size: 72, color: Brand.purple)),
+          Image.asset('assets/brand/tacia_official_logo.jpg', height: 150, width: 150, errorBuilder: (_, __, ___) => const Icon(Icons.public, size: 72, color: Brand.purple)),
           const SizedBox(height: 24),
           const Text('TACIA CONNECT', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Brand.deepPurple)),
           const SizedBox(height: 10),
