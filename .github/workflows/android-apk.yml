@@ -1,0 +1,187 @@
+name: TACIA CONNECT Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lib/**'
+      - 'assets/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - 'test/**'
+      - 'analysis_options.yaml'
+      - 'android/**'
+      - 'firestore/**'
+      - '.github/workflows/android-apk.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tacia-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Analyze, test and build Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.29.3'
+          cache: true
+
+      - name: Generate Android platform files
+        run: |
+          if [ ! -d android ]; then
+            flutter create --platforms=android --org com.tacia --project-name connect .
+          fi
+          test -f android/app/src/main/AndroidManifest.xml
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import xml.etree.ElementTree as ET
+
+          manifest = Path('android/app/src/main/AndroidManifest.xml')
+          source = manifest.read_text()
+          permission = 'android.permission.INTERNET'
+          if permission not in source:
+              source, count = re.subn(r'(<manifest\b[^>]*>)', r'\1\n    <uses-permission android:name="android.permission.INTERNET" />', source, count=1)
+              if count != 1:
+                  raise SystemExit('Could not insert Android INTERNET permission.')
+          source = re.sub(r'android:label="[^"]*"', 'android:label="TACIA CONNECT"', source, count=1)
+          manifest.write_text(source)
+          ET.parse(manifest)
+          if permission not in manifest.read_text():
+              raise SystemExit('Android INTERNET permission is missing.')
+          print('Android manifest XML and network permission verified.')
+          PY
+
+      - name: Configure and verify Google Services Gradle plugin
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          settings = next((p for p in [Path('android/settings.gradle.kts'), Path('android/settings.gradle')] if p.exists()), None)
+          app = next((p for p in [Path('android/app/build.gradle.kts'), Path('android/app/build.gradle')] if p.exists()), None)
+          if settings is None or app is None:
+              raise SystemExit('Generated Android Gradle files were not found.')
+
+          settings_text = settings.read_text()
+          app_text = app.read_text()
+          kotlin = settings.name.endswith('.kts')
+          settings_marker = ('id("com.google.gms.google-services") version "4.4.2" apply false'
+                             if kotlin else "id 'com.google.gms.google-services' version '4.4.2' apply false")
+          if 'com.google.gms.google-services' not in settings_text:
+              if not re.search(r'plugins\s*\{', settings_text):
+                  raise SystemExit(f'No plugins block found in {settings}.')
+              settings_text = re.sub(r'(plugins\s*\{)', r'\1\n    ' + settings_marker, settings_text, count=1)
+              settings.write_text(settings_text)
+
+          app_marker = ('id("com.google.gms.google-services")'
+                        if app.name.endswith('.kts') else "id 'com.google.gms.google-services'")
+          if 'com.google.gms.google-services' not in app_text:
+              android_plugin = re.search(r'(?m)^(\s*id[ (\"\']+com\.android\.application[\"\']?[^\n]*\n)', app_text)
+              if android_plugin is None:
+                  raise SystemExit(f'Android application plugin declaration was not found in {app}.')
+              app_text = app_text[:android_plugin.end()] + '    ' + app_marker + '\n' + app_text[android_plugin.end():]
+              app.write_text(app_text)
+
+          if 'com.google.gms.google-services' not in settings.read_text():
+              raise SystemExit('Google Services plugin version was not configured.')
+          if 'com.google.gms.google-services' not in app.read_text():
+              raise SystemExit('Google Services plugin was not applied to the app module.')
+
+          app_text = app.read_text()
+          if app.name.endswith('.kts'):
+              app_text = app_text.replace('minSdk = flutter.minSdkVersion', 'minSdk = 23')
+              if 'minSdk = 23' not in app_text:
+                  raise SystemExit('Could not set Android minSdk to 23 in the Kotlin Gradle file.')
+              if not re.search(r'applicationId\s*=\s*[\"\']com\.tacia\.connect[\"\']', app_text):
+                  raise SystemExit('Generated Android applicationId is not com.tacia.connect.')
+          else:
+              app_text = app_text.replace('minSdkVersion flutter.minSdkVersion', 'minSdkVersion 23')
+              if 'minSdkVersion 23' not in app_text:
+                  raise SystemExit('Could not set Android minSdk to 23 in the Groovy Gradle file.')
+              if not re.search(r'applicationId\s+[\"\']com\.tacia\.connect[\"\']', app_text):
+                  raise SystemExit('Generated Android applicationId is not com.tacia.connect.')
+          app.write_text(app_text)
+          print(f'Configured Google Services plugin and Android minSdk in {settings} and {app}.')
+          PY
+
+      - name: Install and validate Firebase Android configuration
+        env:
+          TACIA_FIREBASE_CONFIG: ${{ secrets.TACIA_GOOGLE_SERVICES_JSON_BASE64 }}
+        run: |
+          if [ -z "$TACIA_FIREBASE_CONFIG" ]; then
+            echo '::error::Set TACIA_GOOGLE_SERVICES_JSON_BASE64 in repository Actions secrets.'
+            exit 1
+          fi
+          mkdir -p android/app
+          printf '%s' "$TACIA_FIREBASE_CONFIG" | base64 --decode > android/app/google-services.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          config = json.loads(Path('android/app/google-services.json').read_text())
+          project = config.get('project_info', {}).get('project_id')
+          clients = config.get('client', [])
+          packages = [c.get('client_info', {}).get('android_client_info', {}).get('package_name') for c in clients]
+          if project != 'tacia-connect':
+              raise SystemExit(f'Unexpected Firebase project: {project!r}')
+          if 'com.tacia.connect' not in packages:
+              raise SystemExit(f'Firebase config does not contain com.tacia.connect; found {packages!r}')
+          print('Firebase project and Android package verified.')
+          PY
+
+      - name: Resolve dependencies
+        run: flutter pub get
+
+      - name: Analyze Dart sources
+        run: flutter analyze --no-pub
+
+      - name: Run automated tests
+        run: flutter test --no-pub --reporter expanded
+
+      - name: Build release APK
+        run: flutter build apk --release --no-pub
+
+      - name: Verify APK and write build metadata
+        run: |
+          APK='build/app/outputs/flutter-apk/app-release.apk'
+          test -s "$APK"
+          mkdir -p build/metadata
+          sha256sum "$APK" > build/metadata/apk.sha256
+          {
+            echo "commit=${GITHUB_SHA}"
+            echo "flutter=$(flutter --version | head -n 1)"
+            echo "package=com.tacia.connect"
+            echo "artifact=$APK"
+            echo "size_bytes=$(stat -c '%s' "$APK")"
+          } > build/metadata/build-info.txt
+          cat build/metadata/build-info.txt
+          cat build/metadata/apk.sha256
+
+      - name: Upload APK and build metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: tacia-connect-android-apk
+          path: |
+            build/app/outputs/flutter-apk/app-release.apk
+            build/metadata/build-info.txt
+            build/metadata/apk.sha256
+          if-no-files-found: error
+          retention-days: 14

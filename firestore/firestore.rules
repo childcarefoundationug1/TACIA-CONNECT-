@@ -1,0 +1,186 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // This claim must be assigned only by a trusted Admin SDK environment.
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
+    function validPhotoPath(data, uid) {
+      return data.photoPath == null
+        || (data.photoPath is string
+          && data.photoPath.matches('profile_images/' + uid + '/avatar_[0-9]+[.]jpg'));
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasAll([
+          'uid', 'displayName', 'email', 'photoPath', 'bio',
+          'talentCategories', 'location', 'role', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'photoPath', 'bio',
+          'talentCategories', 'location', 'role', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.uid == uid
+        && request.resource.data.role == 'member'
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 100
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.bio is string
+        && request.resource.data.bio.size() <= 1500
+        && request.resource.data.location is string
+        && request.resource.data.location.size() <= 120
+        && request.resource.data.talentCategories is list
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && validPhotoPath(request.resource.data, uid);
+
+      allow update: if isOwner(uid)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'displayName', 'photoPath', 'bio', 'location', 'updatedAt'
+        ])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 2
+        && request.resource.data.displayName.size() <= 100
+        && request.resource.data.bio is string
+        && request.resource.data.bio.size() <= 1500
+        && request.resource.data.location is string
+        && request.resource.data.location.size() <= 120
+        && request.resource.data.updatedAt == request.time
+        && validPhotoPath(request.resource.data, uid);
+
+      allow delete: if isAdmin();
+    }
+
+    match /talents/{uid} {
+      allow read: if (signedIn() && resource.data.status == 'published')
+        || isOwner(uid) || isAdmin();
+
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasAll([
+          'uid', 'displayName', 'bio', 'headline', 'location',
+          'categories', 'photoPath', 'updatedAt', 'status'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'uid', 'displayName', 'bio', 'headline', 'location',
+          'categories', 'photoPath', 'updatedAt', 'status'
+        ])
+        && request.resource.data.uid == uid
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 2
+        && request.resource.data.displayName.size() <= 100
+        && request.resource.data.bio is string
+        && request.resource.data.bio.size() <= 1500
+        && request.resource.data.headline is string
+        && request.resource.data.headline.size() <= 120
+        && request.resource.data.location is string
+        && request.resource.data.location.size() <= 120
+        && request.resource.data.categories is list
+        && request.resource.data.categories.size() <= 20
+        && request.resource.data.status in ['published', 'draft']
+        && request.resource.data.updatedAt == request.time
+        && validPhotoPath(request.resource.data, uid);
+
+      allow update: if isOwner(uid)
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'displayName', 'bio', 'headline', 'location', 'categories',
+          'photoPath', 'updatedAt', 'status'
+        ])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 2
+        && request.resource.data.displayName.size() <= 100
+        && request.resource.data.bio is string
+        && request.resource.data.bio.size() <= 1500
+        && request.resource.data.headline is string
+        && request.resource.data.headline.size() <= 120
+        && request.resource.data.location is string
+        && request.resource.data.location.size() <= 120
+        && request.resource.data.categories is list
+        && request.resource.data.categories.size() <= 20
+        && request.resource.data.status in ['published', 'draft']
+        && request.resource.data.updatedAt == request.time
+        && validPhotoPath(request.resource.data, uid);
+
+      allow delete: if isOwner(uid) || isAdmin();
+    }
+
+    match /events/{eventId} {
+      allow read: if (signedIn() && resource.data.status == 'published') || isAdmin();
+      allow create, update, delete: if isAdmin();
+
+      match /registrations/{uid} {
+        allow create: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['uid', 'createdAt'])
+          && request.resource.data.keys().hasAll(['uid', 'createdAt'])
+          && request.resource.data.uid == uid
+          && request.resource.data.createdAt == request.time
+          && exists(/databases/$(database)/documents/events/$(eventId))
+          && get(/databases/$(database)/documents/events/$(eventId)).data.status == 'published';
+        allow read: if isOwner(uid) || isAdmin();
+        allow update: if isAdmin();
+        allow delete: if isOwner(uid) || isAdmin();
+      }
+    }
+
+    match /opportunities/{opportunityId} {
+      allow read: if (signedIn() && resource.data.status == 'published') || isAdmin();
+      allow create, update, delete: if isAdmin();
+
+      match /applications/{uid} {
+        allow create: if isOwner(uid)
+          && request.resource.data.keys().hasAll(['uid', 'status', 'createdAt'])
+          && request.resource.data.keys().hasOnly(['uid', 'status', 'createdAt'])
+          && request.resource.data.uid == uid
+          && request.resource.data.status == 'submitted'
+          && request.resource.data.createdAt == request.time
+          && exists(/databases/$(database)/documents/opportunities/$(opportunityId))
+          && get(/databases/$(database)/documents/opportunities/$(opportunityId)).data.status == 'published';
+        allow read: if isOwner(uid) || isAdmin();
+        allow delete: if isOwner(uid) || isAdmin();
+        allow update: if isAdmin()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'reviewedAt'])
+          && request.resource.data.status in ['submitted', 'under_review', 'accepted', 'declined']
+          && request.resource.data.reviewedAt == request.time;
+      }
+    }
+
+    match /community_posts/{postId} {
+      allow read: if (signedIn() && resource.data.status == 'published') || isAdmin();
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasAll(['uid', 'displayName', 'body', 'createdAt', 'status'])
+        && request.resource.data.keys().hasOnly(['uid', 'displayName', 'body', 'createdAt', 'status'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 100
+        && request.resource.data.body is string
+        && request.resource.data.body.size() > 0
+        && request.resource.data.body.size() <= 3000
+        && request.resource.data.status == 'published'
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'moderatedAt'])
+        && request.resource.data.status in ['published', 'hidden']
+        && request.resource.data.moderatedAt == request.time;
+
+      allow delete: if (signedIn() && resource.data.uid == request.auth.uid) || isAdmin();
+    }
+  }
+}
