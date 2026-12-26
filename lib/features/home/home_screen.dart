@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:ui' as ui;
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
@@ -49,103 +48,133 @@ class HomeScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF120D1B),
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      Color(0xFF211632),
+                      Color(0xFF120D1B),
+                      Color(0xFF0D0B15),
+                    ],
+                  ),
                   borderRadius: BorderRadius.circular(23),
                   border: Border.all(color: Brand.border),
                 ),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Center(
-                    child: Container(
-                      width: 116,
-                      height: 116,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: Brand.purpleBright,
-                          width: 2,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Center(
+                      child: Container(
+                        width: 116,
+                        height: 116,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: Brand.purpleBright,
+                            width: 2,
+                          ),
                         ),
-                      ),
-                      child: ClipOval(
-                        child: Image.asset(
-                          'assets/brand/tacia_official_logo.jpg',
-                          width: 112,
-                          height: 112,
-                          fit: BoxFit.contain,
-                          errorBuilder: (_, __, ___) => const Icon(
-                            Icons.public,
-                            size: 54,
-                            color: Brand.purple,
+                        child: ClipOval(
+                          child: Image.asset(
+                            'assets/brand/tacia_official_logo.jpg',
+                            width: 112,
+                            height: 112,
+                            fit: BoxFit.contain,
+                            errorBuilder: (_, __, ___) => const Icon(
+                              Icons.public,
+                              size: 54,
+                              color: Brand.purple,
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 18),
-                  const Text('TALENTS CALLING IN AFRICA', style: TextStyle(color: Colors.white70, fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 1.15)),
-                  const SizedBox(height: 17),
-                  Text(name.isEmpty ? 'Welcome to TACIA.' : 'Welcome, $name.', style: const TextStyle(color: Colors.white, fontSize: 27, height: 1.12, fontWeight: FontWeight.w900)),
-                  const SizedBox(height: 10),
-                  const Text('The African Wave for Talent Expo.', style: TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w800)),
-                  const SizedBox(height: 9),
-                  const Text('A community for discovering, nurturing and celebrating talent across Africa and beyond.', style: TextStyle(color: Colors.white70, height: 1.5, fontSize: 13)),
-                  const SizedBox(height: 18),
-                  SizedBox(width: double.infinity, child: FilledButton.icon(style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: Brand.deepPurple, padding: const EdgeInsets.symmetric(vertical: 14)), onPressed: onOpenJoin, icon: const Icon(Icons.diversity_3_outlined), label: const Text('JOIN TACIA', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: .5)))),
-                ]),
+                    const SizedBox(height: 20),
+                    Text(
+                      name.isEmpty ? 'Welcome to TACIA.' : 'Welcome, $name.',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 27,
+                        height: 1.12,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                    const SizedBox(height: 13),
+                    const Text(
+                      'Every talent has a story. Every dream deserves an opportunity.',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 19,
+                        height: 1.3,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 18),
               const _HomeShowcase(),
-              const SizedBox(height: 23),
-              const _Heading(
-                'Explore TACIA',
-                'Discover opportunities and connect with the community.',
-              ),
-              const SizedBox(height: 13),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(
-                    child: SizedBox(
-                      height: 126,
-                      child: _MiniFeature(
-                        icon: Icons.explore_outlined,
-                        title: 'Discover Talents',
-                        subtitle: 'Meet talented people',
-                        onTap: onOpenExplore,
+              const SizedBox(height: 22),
+              Container(
+                padding: const EdgeInsets.all(21),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF15101F),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(
+                    color: Brand.purple.withValues(alpha: .65),
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Brand.purple.withValues(alpha: .10),
+                      blurRadius: 18,
+                      spreadRadius: -4,
+                    ),
+                  ],
+                ),
+                child: const Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'DISCOVER. DEVELOP. CONNECT.',
+                      style: TextStyle(
+                        color: Brand.purpleBright,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 1.35,
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 9),
-                  Expanded(
-                    child: SizedBox(
-                      height: 126,
-                      child: _MiniFeature(
-                        icon: Icons.auto_awesome_outlined,
-                        title: 'Programmes',
-                        subtitle: 'Grow your abilities',
-                        onTap: onOpenProgrammes,
+                    SizedBox(height: 13),
+                    Text(
+                      'Welcome to a place where creativity, passion, and potential come together. TACIA brings people, talents, and opportunities closer, creating room for individuals to discover their abilities, develop their skills, and make meaningful connections.',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 14,
+                        height: 1.7,
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 9),
-                  Expanded(
-                    child: SizedBox(
-                      height: 126,
-                      child: _MiniFeature(
-                        icon: Icons.groups_2_outlined,
-                        title: 'Community',
-                        subtitle: 'Connect and share',
-                        onTap: onOpenCommunity,
+                    SizedBox(height: 15),
+                    Text(
+                      'Great things happen when people are given the opportunity to grow. Through shared experiences, collaboration, learning, and community, we believe every individual can make a difference.',
+                      style: TextStyle(
+                        color: Brand.muted,
+                        fontSize: 13,
+                        height: 1.7,
                       ),
                     ),
-                  ),
-                ],
+                    SizedBox(height: 17),
+                    Text(
+                      'Your talent matters. Your journey starts here.',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 16,
+                        height: 1.4,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(height: 20),
-              const _Heading(
-                'Be part of the movement',
-                'Your contribution can help talent thrive.',
-              ),
-              const SizedBox(height: 10),
               _ActionTile(
                 icon: Icons.person_add_alt_1_outlined,
                 title: 'Find your place in TACIA',
@@ -155,6 +184,7 @@ class HomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: 12),
             ],
+
           );
         },
       ),
@@ -508,14 +538,6 @@ class _ShowcaseSlide {
   final String caption;
 }
 
-class _Heading extends StatelessWidget {
-  const _Heading(this.title, this.subtitle);
-  final String title;
-  final String subtitle;
-  @override
-  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900)), const SizedBox(height: 3), Text(subtitle, style: const TextStyle(color: Brand.muted, fontSize: 12, height: 1.4))]);
-}
-
 class _ActionTile extends StatelessWidget {
   const _ActionTile({required this.icon, required this.title, required this.detail, this.onTap, this.accent = false});
   final IconData icon;
@@ -525,171 +547,6 @@ class _ActionTile extends StatelessWidget {
   final bool accent;
   @override
   Widget build(BuildContext context) => Padding(padding: const EdgeInsets.only(bottom: 8), child: Material(color: accent ? Brand.deepPurple.withValues(alpha: .42) : Theme.of(context).cardColor, borderRadius: BorderRadius.circular(15), child: InkWell(onTap: onTap, borderRadius: BorderRadius.circular(15), child: Container(padding: const EdgeInsets.all(14), decoration: BoxDecoration(borderRadius: BorderRadius.circular(15), border: Border.all(color: accent ? Brand.purple : Brand.border)), child: Row(children: [Icon(icon, color: Brand.purpleBright, size: 25), const SizedBox(width: 12), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: const TextStyle(fontWeight: FontWeight.w900)), const SizedBox(height: 3), Text(detail, style: const TextStyle(color: Brand.muted, fontSize: 11, height: 1.4))])), const SizedBox(width: 5), const Icon(Icons.arrow_forward_ios, size: 14, color: Brand.muted)])))));
-}
-
-class _MiniFeature extends StatelessWidget {
-  const _MiniFeature({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    this.onTap,
-  });
-
-  final IconData icon;
-  final String title;
-  final String subtitle;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(17);
-
-    return ClipRRect(
-      borderRadius: radius,
-      child: BackdropFilter(
-        filter: ui.ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: radius,
-            splashColor: Brand.purple.withValues(alpha: .16),
-            highlightColor: Brand.purple.withValues(alpha: .08),
-            child: Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                borderRadius: radius,
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    const Color(0xFF21182E).withValues(alpha: .91),
-                    const Color(0xFF100D19).withValues(alpha: .94),
-                    const Color(0xFF09080F).withValues(alpha: .97),
-                  ],
-                ),
-                border: Border.all(
-                  color: Brand.purpleBright.withValues(alpha: .38),
-                  width: 1,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: .28),
-                    blurRadius: 13,
-                    offset: const Offset(0, 5),
-                  ),
-                  BoxShadow(
-                    color: Brand.purple.withValues(alpha: .08),
-                    blurRadius: 12,
-                    spreadRadius: -3,
-                  ),
-                ],
-              ),
-              child: Stack(
-                children: [
-                  Positioned(
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: 34,
-                    child: IgnorePointer(
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          borderRadius: const BorderRadius.vertical(
-                            top: Radius.circular(16),
-                          ),
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [
-                              Colors.white.withValues(alpha: .075),
-                              Colors.white.withValues(alpha: .018),
-                              Colors.transparent,
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Container(
-                        width: 35,
-                        height: 35,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [
-                              Brand.purple.withValues(alpha: .35),
-                              const Color(0xFF100D19).withValues(alpha: .85),
-                            ],
-                          ),
-                          border: Border.all(
-                            color: Brand.purpleBright.withValues(alpha: .42),
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Brand.purple.withValues(alpha: .12),
-                              blurRadius: 9,
-                            ),
-                          ],
-                        ),
-                        child: Icon(
-                          icon,
-                          color: const Color(0xFFD8C5F5),
-                          size: 19,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        title.toUpperCase(),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Color(0xFFF7F2FF),
-                          fontWeight: FontWeight.w900,
-                          fontSize: 10.5,
-                          height: 1.12,
-                          letterSpacing: .35,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              subtitle,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: Color(0xFFB7AFC3),
-                                fontSize: 9,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 3),
-                          Icon(
-                            Icons.arrow_forward_ios_rounded,
-                            size: 10,
-                            color: Brand.purpleBright.withValues(alpha: .85),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 class _HiddenAdminTapTarget extends StatefulWidget {
