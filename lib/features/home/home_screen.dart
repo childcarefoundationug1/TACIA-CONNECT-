@@ -39,66 +39,212 @@ class HomeScreen extends StatelessWidget {
       ),
       body: StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
         stream: AppServices.users.doc(user.uid).snapshots(),
-        builder: (context, profile) {
-          final rawName = profile.data?.data()?['displayName'];
-          final name = rawName is String ? rawName.trim().split(RegExp(r'\s+')).first : '';
+        builder: (context, _) {
           return ListView(
             padding: const EdgeInsets.fromLTRB(17, 10, 17, 100),
             children: [
               Container(
-                padding: const EdgeInsets.all(22),
-                decoration: Brand.glassDecoration(
-                  radius: 23,
-                  prominent: true,
+                padding: const EdgeInsets.fromLTRB(21, 24, 21, 23),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      Color(0xFF29183D),
+                      Color(0xFF171020),
+                      Color(0xFF09080F),
+                    ],
+                    stops: [0.0, 0.48, 1.0],
+                  ),
+                  borderRadius: BorderRadius.circular(25),
+                  border: Border.all(
+                    color: Brand.purpleBright.withValues(alpha: 0.48),
+                    width: 1.1,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Brand.purple.withValues(alpha: 0.19),
+                      blurRadius: 24,
+                      spreadRadius: -5,
+                      offset: const Offset(0, 9),
+                    ),
+                  ],
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                child: Stack(
                   children: [
-                    Center(
-                      child: Container(
-                        width: 116,
-                        height: 116,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: Brand.purpleBright,
-                            width: 2,
+                    Positioned(
+                      top: -24,
+                      right: -18,
+                      child: Icon(
+                        Icons.auto_awesome,
+                        size: 112,
+                        color: Brand.purpleBright.withValues(alpha: 0.055),
+                      ),
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 13,
+                            vertical: 7,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Brand.purpleBright.withValues(alpha: 0.10),
+                            borderRadius: BorderRadius.circular(30),
+                            border: Border.all(
+                              color: Brand.purpleBright.withValues(alpha: 0.32),
+                            ),
+                          ),
+                          child: const Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.auto_awesome,
+                                size: 13,
+                                color: Brand.purpleBright,
+                              ),
+                              SizedBox(width: 7),
+                              Text(
+                                '𝐘𝐎𝐔 𝐁𝐄𝐋𝐎𝐍𝐆 𝐇𝐄𝐑𝐄',
+                                style: TextStyle(
+                                  color: Brand.purpleBright,
+                                  fontSize: 9,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 1.7,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        child: ClipOval(
-                          child: Image.asset(
-                            'assets/brand/tacia_official_logo.jpg',
-                            width: 112,
-                            height: 112,
-                            fit: BoxFit.contain,
-                            errorBuilder: (_, __, ___) => const Icon(
-                              Icons.public,
-                              size: 54,
-                              color: Brand.purple,
+                        const SizedBox(height: 20),
+                        Container(
+                          width: 112,
+                          height: 112,
+                          padding: const EdgeInsets.all(4),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            gradient: const LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [
+                                Color(0xFFE1B9FF),
+                                Color(0xFF8745C5),
+                                Color(0xFF38204E),
+                              ],
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Brand.purpleBright.withValues(alpha: 0.24),
+                                blurRadius: 22,
+                                spreadRadius: 1,
+                              ),
+                            ],
+                          ),
+                          child: ClipOval(
+                            child: Container(
+                              color: const Color(0xFF100B17),
+                              padding: const EdgeInsets.all(5),
+                              child: ClipOval(
+                                child: Image.asset(
+                                  'assets/brand/tacia_official_logo.jpg',
+                                  fit: BoxFit.contain,
+                                  errorBuilder: (_, __, ___) => const Icon(
+                                    Icons.public,
+                                    size: 50,
+                                    color: Brand.purpleBright,
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    Text(
-                      name.isEmpty ? 'Welcome to TACIA.' : 'Welcome, $name.',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 27,
-                        height: 1.12,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-                    const SizedBox(height: 13),
-                    const Text(
-                      'Every talent has a story. Every dream deserves an opportunity.',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 19,
-                        height: 1.3,
-                        fontWeight: FontWeight.w900,
-                      ),
+                        const SizedBox(height: 21),
+                        const Text(
+                          '𝐖𝐄𝐋𝐂𝐎𝐌𝐄 𝐓𝐎 𝐓𝐀𝐂𝐈𝐀',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 25,
+                            height: 1.15,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        const Text(
+                          '𝐖𝐡𝐞𝐫𝐞 𝐲𝐨𝐮𝐫 𝐭𝐚𝐥𝐞𝐧𝐭 𝐦𝐞𝐞𝐭𝐬 𝐨𝐩𝐩𝐨𝐫𝐭𝐮𝐧𝐢𝐭𝐲, '
+                          '𝐚𝐧𝐝 𝐲𝐨𝐮𝐫 𝐝𝐫𝐞𝐚𝐦𝐬 𝐟𝐢𝐧𝐝 𝐚 𝐩𝐥𝐚𝐜𝐞 𝐭𝐨 𝐠𝐫𝐨𝐰.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Color(0xFFE8DDF2),
+                            fontSize: 15,
+                            height: 1.55,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: 17),
+                        Container(
+                          width: 43,
+                          height: 2,
+                          decoration: BoxDecoration(
+                            gradient: const LinearGradient(
+                              colors: [
+                                Colors.transparent,
+                                Brand.purpleBright,
+                                Colors.transparent,
+                              ],
+                            ),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        const Text(
+                          '𝐘𝐨𝐮 𝐚𝐫𝐞 𝐦𝐨𝐫𝐞 𝐭𝐡𝐚𝐧 𝐚 𝐧𝐚𝐦𝐞 𝐨𝐫 𝐚 𝐟𝐚𝐜𝐞. '
+                          '𝐘𝐨𝐮 𝐚𝐫𝐞 𝐚 𝐬𝐭𝐨𝐫𝐲, 𝐚 𝐠𝐢𝐟𝐭, 𝐚𝐧𝐝 𝐚 𝐰𝐨𝐫𝐥𝐝 𝐨𝐟 '
+                          '𝐩𝐨𝐬𝐬𝐢𝐛𝐢𝐥𝐢𝐭𝐢𝐞𝐬 𝐰𝐚𝐢𝐭𝐢𝐧𝐠 𝐭𝐨 𝐮𝐧𝐟𝐨𝐥𝐝.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 13,
+                            height: 1.65,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        const Text(
+                          '𝐃𝐢𝐬𝐜𝐨𝐯𝐞𝐫 𝐲𝐨𝐮𝐫 𝐬𝐭𝐫𝐞𝐧𝐠𝐭𝐡𝐬. 𝐂𝐨𝐧𝐧𝐞𝐜𝐭 𝐰𝐢𝐭𝐡 𝐢𝐧𝐬𝐩𝐢𝐫𝐢𝐧𝐠 '
+                          '𝐩𝐞𝐨𝐩𝐥𝐞. 𝐆𝐫𝐨𝐰 𝐛𝐞𝐲𝐨𝐧𝐝 𝐲𝐨𝐮𝐫 𝐞𝐱𝐩𝐞𝐜𝐭𝐚𝐭𝐢𝐨𝐧𝐬.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Brand.muted,
+                            fontSize: 12,
+                            height: 1.6,
+                          ),
+                        ),
+                        const SizedBox(height: 19),
+                        const Text(
+                          '𝐘𝐨𝐮𝐫 𝐭𝐚𝐥𝐞𝐧𝐭 𝐦𝐚𝐭𝐭𝐞𝐫𝐬. 𝐘𝐨𝐮𝐫 𝐣𝐨𝐮𝐫𝐧𝐞𝐲 𝐢𝐬 '
+                          '𝐢𝐦𝐩𝐨𝐫𝐭𝐚𝐧𝐭. 𝐘𝐨𝐮𝐫 𝐟𝐮𝐭𝐮𝐫𝐞 𝐬𝐭𝐚𝐫𝐭𝐬 𝐡𝐞𝐫𝐞.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Brand.purpleBright,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 1.6,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        const Text(
+                          '𝐖𝐄𝐋𝐂𝐎𝐌𝐄 𝐓𝐎 𝐓𝐇𝐄 𝐓𝐀𝐂𝐈𝐀 𝐅𝐀𝐌𝐈𝐋𝐘.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 0.7,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -186,14 +332,14 @@ class _HomeShowcaseState extends State<_HomeShowcase> {
     _ShowcaseSlide(
       asset: 'assets/images/tacia/home/featured_activity.jpg',
       eyebrow: 'CELEBRATING AFRICAN TALENT',
-      title: 'Every Talent Deserves to Shine.',
+      title: '𝐄𝐯𝐞𝐫𝐲 𝐓𝐚𝐥𝐞𝐧𝐭 𝐃𝐞𝐬𝐞𝐫𝐯𝐞𝐬 𝐭𝐨 𝐒𝐡𝐢𝐧𝐞.',
       caption:
           'Discover your abilities, express your creativity and let your talent make a difference.',
     ),
     _ShowcaseSlide(
       asset: 'assets/images/tacia/home/org_highlights.jpg',
       eyebrow: 'BUILDING ONE COMMUNITY',
-      title: 'Together, We Grow Stronger.',
+      title: '𝐓𝐨𝐠𝐞𝐭𝐡𝐞𝐫, 𝐖𝐞 𝐆𝐫𝐨𝐰 𝐒𝐭𝐫𝐨𝐧𝐠𝐞𝐫.',
       caption:
           'Connecting people, inspiring ideas and creating opportunities for a brighter future.',
     ),
@@ -492,7 +638,7 @@ class _ShowcaseSceneState extends State<_ShowcaseScene>
                       color: Colors.white.withValues(alpha: 0.88),
                       fontSize: 12,
                       height: 1.55,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ),
