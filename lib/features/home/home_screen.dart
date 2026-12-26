@@ -92,7 +92,7 @@ class HomeScreen extends StatelessWidget {
                 ]),
               ),
               const SizedBox(height: 14),
-              Row(
+              const Row(
                 children: [
                   Expanded(
                     child: _HomePhoto(
