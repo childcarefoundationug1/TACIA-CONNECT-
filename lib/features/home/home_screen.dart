@@ -100,7 +100,7 @@ class HomeScreen extends StatelessWidget {
                       label: 'TACIA ACTIVITIES',
                     ),
                   ),
-                  const SizedBox(width: 10),
+                  SizedBox(width: 10),
                   Expanded(
                     child: _HomePhoto(
                       asset: 'assets/images/tacia/home/org_highlights.jpg',
