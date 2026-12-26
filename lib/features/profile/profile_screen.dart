@@ -71,6 +71,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (user == null) return;
     setState(() => _saving = true);
     try {
+      // Preserve an administrator-hidden talent profile when the member
+      // edits their details. A normal profile save must not override moderation.
+      final existingTalent = await AppServices.talents.doc(user.uid).get();
+      final existingStatus = existingTalent.data()?['status'];
+      final talentStatus =
+          existingStatus == 'hidden' ? 'hidden' : 'published';
+
       final batch = AppServices.db.batch();
       batch.set(AppServices.users.doc(user.uid), {
         'displayName': _name.text.trim(),
@@ -88,7 +95,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         'categories': cats,
         'photoPath': _photoPath,
         'updatedAt': FieldValue.serverTimestamp(),
-        'status': 'published',
+        'status': talentStatus,
       }, SetOptions(merge: true));
       await batch.commit();
       final oldPath = _savedPhotoPath;
@@ -102,7 +109,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
       }
       _savedPhotoPath = newPath;
       _unsavedPhotoPath = null;
-      if (mounted) _showMessage('Your talent profile has been saved and published.');
+      if (mounted) {
+        _showMessage(talentStatus == 'hidden'
+            ? 'Your profile has been saved. It remains hidden from Explore.'
+            : 'Your talent profile has been saved and published.');
+      }
     } on FirebaseException catch (error) {
       if (mounted) _showMessage(_friendlyFirebaseError(error));
     } catch (_) {

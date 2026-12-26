@@ -16,6 +16,7 @@ class AppServices {
   static CollectionReference<Map<String, dynamic>> get events => db.collection('events');
   static CollectionReference<Map<String, dynamic>> get opportunities => db.collection('opportunities');
   static CollectionReference<Map<String, dynamic>> get posts => db.collection('community_posts');
+  static CollectionReference<Map<String, dynamic>> get programmes => db.collection('programmes');
 
   /// Creates the private member document exactly once, even if the auth gate
   /// and registration flow reach this method at nearly the same time.

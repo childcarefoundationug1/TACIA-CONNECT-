@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/brand.dart';
@@ -165,9 +166,19 @@ class EventsScreen extends StatelessWidget {
                 final document = docs[index - 2];
                 final data = document.data();
                 final rawDate = data['startAt'];
-                final date = rawDate is Timestamp ? DateFormat('d MMM yyyy · HH:mm').format(rawDate.toDate()) : 'Date to be announced';
+                final date = rawDate is Timestamp
+                    ? DateFormat('d MMM yyyy · HH:mm').format(rawDate.toDate())
+                    : 'Date to be announced';
+                final rawEndDate = data['endAt'];
+                final endDate = rawEndDate is Timestamp
+                    ? DateFormat('d MMM yyyy · HH:mm').format(rawEndDate.toDate())
+                    : '';
                 final title = _string(data['title']).isEmpty ? 'TACIA programme' : _string(data['title']);
                 final location = _string(data['location']);
+                final meetingLink = _string(data['meetingLink']);
+                final meetingPlatform = _string(data['meetingPlatform']);
+                final meetingId = _string(data['meetingId']);
+                final meetingPasscode = _string(data['meetingPasscode']);
                 return Container(
                   margin: const EdgeInsets.only(bottom: 13),
                   padding: const EdgeInsets.all(17),
@@ -236,9 +247,186 @@ class EventsScreen extends StatelessWidget {
                           ],
                         ),
                       ),
+                      if (endDate.isNotEmpty) ...[
+                        const SizedBox(height: 7),
+                        Row(
+                          children: [
+                            const Icon(Icons.schedule_outlined, size: 15, color: Brand.purple),
+                            const SizedBox(width: 7),
+                            Expanded(
+                              child: Text(
+                                'Ends: $endDate',
+                                style: const TextStyle(fontSize: 12, color: Brand.muted),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                       if (location.isNotEmpty) ...[
                         const SizedBox(height: 7),
-                        Row(children: [const Icon(Icons.location_on_outlined, size: 15, color: Brand.purple), const SizedBox(width: 7), Expanded(child: Text(location, style: const TextStyle(fontSize: 12, color: Brand.muted)))]),
+                        Row(
+                          children: [
+                            const Icon(Icons.location_on_outlined, size: 15, color: Brand.purple),
+                            const SizedBox(width: 7),
+                            Expanded(
+                              child: Text(location, style: const TextStyle(fontSize: 12, color: Brand.muted)),
+                            ),
+                          ],
+                        ),
+                      ],
+                      if (meetingPlatform.isNotEmpty ||
+                          meetingId.isNotEmpty ||
+                          meetingPasscode.isNotEmpty ||
+                          meetingLink.isNotEmpty) ...[
+                        const SizedBox(height: 10),
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: Brand.backgroundRaised,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: Brand.border),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              if (meetingPlatform.isNotEmpty)
+                                Text(
+                                  'ONLINE MEETING · $meetingPlatform',
+                                  style: const TextStyle(
+                                    color: Brand.purpleBright,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w900,
+                                    letterSpacing: .7,
+                                  ),
+                                ),
+                              if (meetingId.isNotEmpty) ...[
+                                const SizedBox(height: 9),
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          const Text('MEETING ID',
+                                            style: TextStyle(
+                                              color: Brand.muted,
+                                              fontSize: 9,
+                                              fontWeight: FontWeight.w800,
+                                            ),
+                                          ),
+                                          SelectableText(meetingId,
+                                            style: const TextStyle(
+                                              color: Brand.text,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    IconButton(
+                                      tooltip: 'Copy meeting ID',
+                                      onPressed: () async {
+                                        await Clipboard.setData(
+                                          ClipboardData(text: meetingId),
+                                        );
+                                        if (context.mounted) {
+                                          ScaffoldMessenger.of(context).showSnackBar(
+                                            const SnackBar(content: Text('Meeting ID copied.')),
+                                          );
+                                        }
+                                      },
+                                      icon: const Icon(Icons.copy_rounded,
+                                        size: 17, color: Brand.purpleBright),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                              if (meetingPasscode.isNotEmpty) ...[
+                                const SizedBox(height: 5),
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          const Text('MEETING PASSCODE',
+                                            style: TextStyle(
+                                              color: Brand.muted,
+                                              fontSize: 9,
+                                              fontWeight: FontWeight.w800,
+                                            ),
+                                          ),
+                                          SelectableText(meetingPasscode,
+                                            style: const TextStyle(
+                                              color: Brand.text,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    IconButton(
+                                      tooltip: 'Copy meeting passcode',
+                                      onPressed: () async {
+                                        await Clipboard.setData(
+                                          ClipboardData(text: meetingPasscode),
+                                        );
+                                        if (context.mounted) {
+                                          ScaffoldMessenger.of(context).showSnackBar(
+                                            const SnackBar(content: Text('Meeting passcode copied.')),
+                                          );
+                                        }
+                                      },
+                                      icon: const Icon(Icons.copy_rounded,
+                                        size: 17, color: Brand.purpleBright),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ],
+                      if (meetingLink.isNotEmpty) ...[
+                        const SizedBox(height: 10),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
+                          decoration: BoxDecoration(
+                            color: Brand.backgroundRaised,
+                            borderRadius: BorderRadius.circular(11),
+                            border: Border.all(color: Brand.border),
+                          ),
+                          child: Row(
+                            children: [
+                              const Icon(Icons.video_call_outlined, color: Brand.purpleBright, size: 19),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: SelectableText(
+                                  meetingLink,
+                                  style: const TextStyle(
+                                    color: Brand.purpleBright,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                              IconButton(
+                                tooltip: 'Copy meeting link',
+                                visualDensity: VisualDensity.compact,
+                                onPressed: () async {
+                                  await Clipboard.setData(ClipboardData(text: meetingLink));
+                                  if (context.mounted) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      const SnackBar(content: Text('Meeting link copied.')),
+                                    );
+                                  }
+                                },
+                                icon: const Icon(Icons.copy_rounded, size: 17, color: Brand.purpleBright),
+                              ),
+                            ],
+                          ),
+                        ),
                       ],
                       const SizedBox(height: 12),
                       if (AppServices.auth.currentUser != null)

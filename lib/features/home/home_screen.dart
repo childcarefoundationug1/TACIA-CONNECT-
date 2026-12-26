@@ -25,7 +25,6 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('TACIA CONNECT', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: .45)),
         actions: [
-          IconButton(tooltip: 'About TACIA', onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AboutScreen())), icon: const Icon(Icons.info_outline)),
           _HiddenAdminTapTarget(
             onAuthorized: () {
               Navigator.of(context).push(
@@ -35,6 +34,7 @@ class HomeScreen extends StatelessWidget {
               );
             },
           ),
+          IconButton(tooltip: 'About TACIA', onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AboutScreen())), icon: const Icon(Icons.info_outline)),
         ],
       ),
       body: StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
@@ -92,64 +92,67 @@ class HomeScreen extends StatelessWidget {
                 ]),
               ),
               const SizedBox(height: 14),
-              const Row(
-                children: [
-                  Expanded(
-                    child: _HomePhoto(
-                      asset: 'assets/images/tacia/home/featured_activity.jpg',
-                      label: 'TACIA ACTIVITIES',
-                    ),
-                  ),
-                  SizedBox(width: 10),
-                  Expanded(
-                    child: _HomePhoto(
-                      asset: 'assets/images/tacia/home/org_highlights.jpg',
-                      label: 'OUR COMMUNITY',
-                    ),
-                  ),
-                ],
-              ),
+              const _HomeShowcase(),
               const SizedBox(height: 23),
-              const _Heading('Discover TACIA', 'Learn about our work and the people behind it.'),
-              const SizedBox(height: 11),
-              _ActionTile(icon: Icons.account_balance_outlined, title: 'About the organisation', detail: 'Our story, vision, mission, values and objectives.', onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AboutScreen()))),
-              const SizedBox(height: 9),
-              const _Heading('What we do', 'Explore the areas where talent can grow.'),
-              const SizedBox(height: 11),
-              GridView.count(
-                crossAxisCount: 2,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: 9,
-                crossAxisSpacing: 9,
-                childAspectRatio: 1.52,
+              const _Heading(
+                'Explore TACIA',
+                'Discover opportunities and connect with the community.',
+              ),
+              const SizedBox(height: 13),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _MiniFeature(icon: Icons.palette_outlined, title: 'Creative arts', subtitle: 'Music, dance and drama', onTap: onOpenProgrammes),
-                  _MiniFeature(icon: Icons.psychology_outlined, title: 'Intellectual development', subtitle: 'Debate and public speaking', onTap: onOpenProgrammes),
-                  _MiniFeature(icon: Icons.sports_basketball_outlined, title: 'Sports', subtitle: 'Games and tournaments', onTap: onOpenProgrammes),
-                  _MiniFeature(icon: Icons.science_outlined, title: 'Science & innovation', subtitle: 'Ideas and exhibitions', onTap: onOpenProgrammes),
-                  _MiniFeature(icon: Icons.school_outlined, title: 'Mentorship', subtitle: 'Guidance and coaching', onTap: onOpenProgrammes),
-                  _MiniFeature(icon: Icons.groups_2_outlined, title: 'Capacity building', subtitle: 'Workshops and training', onTap: onOpenProgrammes),
-                  _MiniFeature(icon: Icons.auto_awesome_outlined, title: 'Talent development', subtitle: 'Discover and nurture abilities', onTap: onOpenProgrammes),
-                  _MiniFeature(icon: Icons.volunteer_activism_outlined, title: 'Community development', subtitle: 'People and communities', onTap: onOpenProgrammes),
+                  Expanded(
+                    child: SizedBox(
+                      height: 126,
+                      child: _MiniFeature(
+                        icon: Icons.explore_outlined,
+                        title: 'Discover Talents',
+                        subtitle: 'Meet talented people',
+                        onTap: onOpenExplore,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 9),
+                  Expanded(
+                    child: SizedBox(
+                      height: 126,
+                      child: _MiniFeature(
+                        icon: Icons.auto_awesome_outlined,
+                        title: 'Programmes',
+                        subtitle: 'Grow your abilities',
+                        onTap: onOpenProgrammes,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 9),
+                  Expanded(
+                    child: SizedBox(
+                      height: 126,
+                      child: _MiniFeature(
+                        icon: Icons.groups_2_outlined,
+                        title: 'Community',
+                        subtitle: 'Connect and share',
+                        onTap: onOpenCommunity,
+                      ),
+                    ),
+                  ),
                 ],
               ),
-              const SizedBox(height: 22),
-              const _Heading('Explore the community', 'Find your next step with TACIA.'),
-              const SizedBox(height: 11),
-              _ActionTile(icon: Icons.explore_outlined, title: 'Explore talents', detail: 'Discover people, skills and talent profiles.', onTap: onOpenExplore),
-              _ActionTile(icon: Icons.event_available_outlined, title: 'Programmes and opportunities', detail: 'View events, competitions, training and opportunities.', onTap: onOpenProgrammes),
-              _ActionTile(icon: Icons.forum_outlined, title: 'Community updates', detail: 'See announcements, posts and member highlights.', onTap: onOpenCommunity),
-              const SizedBox(height: 19),
-              const _Heading('Upcoming activities', 'New TACIA events will appear here.'),
-              const SizedBox(height: 9),
-              const _UpcomingEvents(),
               const SizedBox(height: 20),
-              const _Heading('Be part of the movement', 'Your contribution can help talent thrive.'),
+              const _Heading(
+                'Be part of the movement',
+                'Your contribution can help talent thrive.',
+              ),
               const SizedBox(height: 10),
-              _ActionTile(icon: Icons.person_add_alt_1_outlined, title: 'Find your place in TACIA', detail: 'Apply as a participant, mentor, volunteer, partner, sponsor or TACIA Club.', onTap: onOpenJoin, accent: true),
+              _ActionTile(
+                icon: Icons.person_add_alt_1_outlined,
+                title: 'Find your place in TACIA',
+                detail: 'Apply as a participant, mentor, volunteer, partner, sponsor or TACIA Club.',
+                onTap: onOpenJoin,
+                accent: true,
+              ),
               const SizedBox(height: 12),
-              Center(child: TextButton.icon(onPressed: onOpenProfile, icon: const Icon(Icons.account_circle_outlined), label: const Text('View my profile'))),
             ],
           );
         },
@@ -158,61 +161,350 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-class _HomePhoto extends StatelessWidget {
-  const _HomePhoto({
-    required this.asset,
-    required this.label,
-  });
 
-  final String asset;
-  final String label;
+class _HomeShowcase extends StatefulWidget {
+  const _HomeShowcase();
 
   @override
-  Widget build(BuildContext context) => ClipRRect(
-        borderRadius: BorderRadius.circular(15),
-        child: SizedBox(
-          height: 112,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              Image.asset(
-                asset,
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => Container(
-                  color: Brand.surface,
-                  child: const Icon(Icons.image_outlined, color: Brand.muted),
-                ),
+  State<_HomeShowcase> createState() => _HomeShowcaseState();
+}
+
+class _HomeShowcaseState extends State<_HomeShowcase> {
+  static const List<_ShowcaseSlide> _slides = [
+    _ShowcaseSlide(
+      asset: 'assets/images/tacia/home/featured_activity.jpg',
+      eyebrow: 'CELEBRATING AFRICAN TALENT',
+      title: 'Every Talent Deserves to Shine.',
+      caption:
+          'Discover your abilities, express your creativity and let your talent make a difference.',
+    ),
+    _ShowcaseSlide(
+      asset: 'assets/images/tacia/home/org_highlights.jpg',
+      eyebrow: 'BUILDING ONE COMMUNITY',
+      title: 'Together, We Grow Stronger.',
+      caption:
+          'Connecting people, inspiring ideas and creating opportunities for a brighter future.',
+    ),
+  ];
+
+  Timer? _rotationTimer;
+  int _currentIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _rotationTimer = Timer.periodic(const Duration(seconds: 10), (_) {
+      if (!mounted) return;
+      setState(() {
+        _currentIndex = (_currentIndex + 1) % _slides.length;
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _rotationTimer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(19),
+      child: SizedBox(
+        width: double.infinity,
+        height: 345,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 2600),
+              switchInCurve: Curves.easeInOutCubic,
+              switchOutCurve: Curves.easeInOutCubic,
+              transitionBuilder: (child, animation) {
+                return FadeTransition(
+                  opacity: CurvedAnimation(
+                    parent: animation,
+                    curve: Curves.easeInOutCubic,
+                  ),
+                  child: child,
+                );
+              },
+              child: _ShowcaseScene(
+                key: ValueKey<int>(_currentIndex),
+                slide: _slides[_currentIndex],
               ),
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Colors.transparent,
-                      Colors.black.withValues(alpha: 0.75),
-                    ],
+            ),
+            Positioned(
+              left: 17,
+              right: 17,
+              top: 17,
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.42),
+                      borderRadius: BorderRadius.circular(30),
+                      border: Border.all(
+                        color: Colors.white.withValues(alpha: 0.22),
+                      ),
+                    ),
+                    child: const Text(
+                      'THE TACIA MOVEMENT',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 9,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 1.1,
+                      ),
+                    ),
+                  ),
+                  const Spacer(),
+                  Row(
+                    children: List.generate(_slides.length, (index) {
+                      final active = index == _currentIndex;
+                      return AnimatedContainer(
+                        duration: const Duration(milliseconds: 350),
+                        margin: const EdgeInsets.only(left: 5),
+                        width: active ? 19 : 6,
+                        height: 6,
+                        decoration: BoxDecoration(
+                          color: active
+                              ? Brand.purpleBright
+                              : Colors.white.withValues(alpha: 0.55),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      );
+                    }),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ShowcaseScene extends StatefulWidget {
+  const _ShowcaseScene({
+    super.key,
+    required this.slide,
+  });
+
+  final _ShowcaseSlide slide;
+
+  @override
+  State<_ShowcaseScene> createState() => _ShowcaseSceneState();
+}
+
+class _ShowcaseSceneState extends State<_ShowcaseScene>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<double> _zoom;
+  late final Animation<double> _eyebrowFade;
+  late final Animation<Offset> _eyebrowMove;
+  late final Animation<double> _titleFade;
+  late final Animation<Offset> _titleMove;
+  late final Animation<double> _captionFade;
+  late final Animation<Offset> _captionMove;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 9800),
+    );
+
+    _zoom = Tween<double>(begin: 1.19, end: 1.0).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: Curves.easeOutCubic,
+      ),
+    );
+
+    _eyebrowFade = CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0.10, 0.38, curve: Curves.easeOut),
+    );
+
+    _eyebrowMove = Tween<Offset>(
+      begin: const Offset(0, 0.45),
+      end: Offset.zero,
+    ).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.10, 0.38, curve: Curves.easeOutCubic),
+      ),
+    );
+
+    _titleFade = CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0.24, 0.55, curve: Curves.easeOut),
+    );
+
+    _titleMove = Tween<Offset>(
+      begin: const Offset(0, 0.38),
+      end: Offset.zero,
+    ).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.24, 0.55, curve: Curves.easeOutCubic),
+      ),
+    );
+
+    _captionFade = CurvedAnimation(
+      parent: _controller,
+      curve: const Interval(0.40, 0.72, curve: Curves.easeOut),
+    );
+
+    _captionMove = Tween<Offset>(
+      begin: const Offset(0, 0.30),
+      end: Offset.zero,
+    ).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: const Interval(0.40, 0.72, curve: Curves.easeOutCubic),
+      ),
+    );
+
+    _controller.forward();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      key: ValueKey<String>(widget.slide.asset),
+      fit: StackFit.expand,
+      children: [
+        AnimatedBuilder(
+          animation: _zoom,
+          builder: (context, child) {
+            return Transform.scale(
+              scale: _zoom.value,
+              child: child,
+            );
+          },
+          child: Image.asset(
+            widget.slide.asset,
+            fit: BoxFit.cover,
+            errorBuilder: (_, __, ___) {
+              return Container(
+                color: Brand.surface,
+                child: const Center(
+                  child: Icon(
+                    Icons.image_outlined,
+                    color: Brand.muted,
+                    size: 42,
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              stops: const [0.0, 0.30, 1.0],
+              colors: [
+                Colors.black.withValues(alpha: 0.18),
+                Colors.transparent,
+                Colors.black.withValues(alpha: 0.88),
+              ],
+            ),
+          ),
+        ),
+        Positioned(
+          left: 21,
+          right: 21,
+          bottom: 27,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              FadeTransition(
+                opacity: _eyebrowFade,
+                child: SlideTransition(
+                  position: _eyebrowMove,
+                  child: Text(
+                    widget.slide.eyebrow,
+                    style: const TextStyle(
+                      color: Brand.purpleBright,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 1.5,
+                    ),
                   ),
                 ),
               ),
-              Positioned(
-                left: 9,
-                right: 7,
-                bottom: 9,
-                child: Text(
-                  label,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 9,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 0.6,
+              const SizedBox(height: 11),
+              FadeTransition(
+                opacity: _titleFade,
+                child: SlideTransition(
+                  position: _titleMove,
+                  child: Text(
+                    widget.slide.title,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 27,
+                      height: 1.12,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: -0.6,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              FadeTransition(
+                opacity: _captionFade,
+                child: SlideTransition(
+                  position: _captionMove,
+                  child: Text(
+                    widget.slide.caption,
+                    style: TextStyle(
+                      color: Colors.white.withValues(alpha: 0.88),
+                      fontSize: 12,
+                      height: 1.55,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                 ),
               ),
             ],
           ),
         ),
-      );
+      ],
+    );
+  }
+}
+
+class _ShowcaseSlide {
+  const _ShowcaseSlide({
+    required this.asset,
+    required this.eyebrow,
+    required this.title,
+    required this.caption,
+  });
+
+  final String asset;
+  final String eyebrow;
+  final String title;
+  final String caption;
 }
 
 class _Heading extends StatelessWidget {
