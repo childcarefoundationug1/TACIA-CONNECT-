@@ -161,7 +161,7 @@ class _SignInScreenState extends State<SignInScreen> {
       backgroundColor: const Color(0xFF08070D),
       body: Stack(
         children: [
-          Positioned.fill(
+          const Positioned.fill(
             child: DecoratedBox(
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
