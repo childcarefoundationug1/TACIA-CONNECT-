@@ -144,13 +144,13 @@ class _AdminScreenState extends State<AdminScreen> {
       firstDate: DateTime(now.year - 1),
       lastDate: DateTime(now.year + 5),
     );
-    if (date == null || !mounted) return null;
+    if (date == null || !pickerContext.mounted) return null;
 
     final time = await showTimePicker(
       context: pickerContext,
       initialTime: TimeOfDay.fromDateTime(initial),
     );
-    if (time == null || !mounted) return null;
+    if (time == null || !pickerContext.mounted) return null;
 
     return DateTime(
       date.year,
@@ -741,8 +741,6 @@ class _AdminScreenState extends State<AdminScreen> {
     super.dispose();
   }
 
-  @override
-
   Future<void> _updateTalentStatus(String uid, String status) async {
     if (_busy) return;
 
@@ -872,7 +870,7 @@ class _AdminScreenState extends State<AdminScreen> {
                           : '';
 
                       return ExpansionTile(
-                        leading: CircleAvatar(
+                        leading: const CircleAvatar(
                           backgroundColor: Brand.deepPurple,
                           child: Icon(
                             Icons.person_outline,
@@ -1617,6 +1615,7 @@ class _AdminScreenState extends State<AdminScreen> {
     );
   }
 
+  @override
   Widget build(BuildContext context) => FutureBuilder<bool>(
         future: _adminAccessFuture,
         builder: (context, access) {

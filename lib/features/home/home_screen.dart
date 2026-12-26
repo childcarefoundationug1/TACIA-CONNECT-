@@ -586,26 +586,6 @@ class _MiniFeature extends StatelessWidget {
   }
 }
 
-class _UpcomingEvents extends StatelessWidget {
-  const _UpcomingEvents();
-  @override
-  Widget build(BuildContext context) => StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-        stream: AppServices.events.where('status', isEqualTo: 'published').orderBy('startAt').limit(3).snapshots(),
-        builder: (context, snapshot) {
-          if (snapshot.hasError) return const _EmptyNote('Activities are temporarily unavailable.');
-          if (!snapshot.hasData) return const Padding(padding: EdgeInsets.all(12), child: LinearProgressIndicator());
-          if (snapshot.data!.docs.isEmpty) return const _EmptyNote('TACIA activities and event announcements will be displayed here.');
-          return Column(children: snapshot.data!.docs.map((doc) {
-            final data = doc.data();
-            final rawDate = data['startAt'];
-            final date = rawDate is Timestamp ? '${rawDate.toDate().day}/${rawDate.toDate().month}/${rawDate.toDate().year}' : 'Date to be announced';
-            final title = data['title'] is String ? data['title'] as String : 'TACIA activity';
-            return Container(margin: const EdgeInsets.only(bottom: 8), padding: const EdgeInsets.all(14), decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(14), border: Border.all(color: Brand.border)), child: Row(children: [const Icon(Icons.event_outlined, color: Brand.purpleBright), const SizedBox(width: 11), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: const TextStyle(fontWeight: FontWeight.w800)), const SizedBox(height: 3), Text(date, style: const TextStyle(color: Brand.muted, fontSize: 11))]))]));
-          }).toList());
-        },
-      );
-}
-
 class _EmptyNote extends StatelessWidget {
   const _EmptyNote(this.text);
   final String text;
