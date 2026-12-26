@@ -34,6 +34,7 @@ class ProgrammesScreen extends StatelessWidget {
     _ProgrammeArea(
       icon: Icons.record_voice_over_outlined,
       title: 'Intellectual Development',
+      imageAsset: 'assets/images/tacia/programmes/intellectual_development.jpg',
       detail: 'Debates, essay writing, public speaking and intellectual competitions.',
       overview:
           'A programme that encourages critical thinking, communication, confidence and the exchange of ideas. It creates opportunities for young people to demonstrate and develop their intellectual abilities.',
@@ -345,9 +346,11 @@ class _ProgrammeArea {
     required this.objectives,
     required this.activities,
     required this.participants,
+    this.imageAsset,
   });
 
   final IconData icon;
+  final String? imageAsset;
   final String title;
   final String detail;
   final String overview;
@@ -387,19 +390,30 @@ class _ProgrammeDetailScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: 57,
-                  height: 57,
-                  decoration: BoxDecoration(
-                    color: Brand.deepPurple,
-                    borderRadius: BorderRadius.circular(16),
+                if (area.imageAsset != null)
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(15),
+                    child: Image.asset(
+                      area.imageAsset!,
+                      width: double.infinity,
+                      height: 175,
+                      fit: BoxFit.cover,
+                    ),
+                  )
+                else
+                  Container(
+                    width: 57,
+                    height: 57,
+                    decoration: BoxDecoration(
+                      color: Brand.deepPurple,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Icon(
+                      area.icon,
+                      color: Brand.purpleBright,
+                      size: 30,
+                    ),
                   ),
-                  child: Icon(
-                    area.icon,
-                    color: Brand.purpleBright,
-                    size: 30,
-                  ),
-                ),
                 const SizedBox(height: 17),
                 Text(
                   'PROGRAMME  ${number.toString().padLeft(2, '0')}',
@@ -721,19 +735,30 @@ class _AreaCard extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Container(
-                width: 39,
-                height: 39,
-                decoration: BoxDecoration(
-                  color: Brand.deepPurple.withValues(alpha: 0.55),
-                  borderRadius: BorderRadius.circular(11),
+              if (area.imageAsset != null)
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: Image.asset(
+                    area.imageAsset!,
+                    width: 74,
+                    height: 58,
+                    fit: BoxFit.cover,
+                  ),
+                )
+              else
+                Container(
+                  width: 39,
+                  height: 39,
+                  decoration: BoxDecoration(
+                    color: Brand.deepPurple.withValues(alpha: 0.55),
+                    borderRadius: BorderRadius.circular(11),
+                  ),
+                  child: Icon(
+                    area.icon,
+                    color: Brand.purpleBright,
+                    size: 21,
+                  ),
                 ),
-                child: Icon(
-                  area.icon,
-                  color: Brand.purpleBright,
-                  size: 21,
-                ),
-              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(

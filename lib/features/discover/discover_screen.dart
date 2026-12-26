@@ -89,6 +89,19 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             ),
           ),
           Padding(
+            padding: const EdgeInsets.fromLTRB(18, 0, 18, 13),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: Image.asset(
+                'assets/images/tacia/explore/featured_initiative.jpg',
+                width: double.infinity,
+                height: 112,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+              ),
+            ),
+          ),
+          Padding(
             padding: const EdgeInsets.symmetric(horizontal: 18),
             child: TextField(
               controller: _search,

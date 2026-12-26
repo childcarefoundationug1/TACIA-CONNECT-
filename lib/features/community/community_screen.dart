@@ -138,6 +138,19 @@ class _CommunityScreenState extends State<CommunityScreen> {
                 ],
               ),
             ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 9, 14, 2),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(14),
+                child: Image.asset(
+                  'assets/images/tacia/community/team_activity.jpg',
+                  width: double.infinity,
+                  height: 94,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                ),
+              ),
+            ),
             SizedBox(
               height: 112,
               child: ListView(

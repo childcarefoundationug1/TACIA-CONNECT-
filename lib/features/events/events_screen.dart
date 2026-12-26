@@ -52,12 +52,13 @@ class EventsScreen extends StatelessWidget {
         body: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
           stream: AppServices.events.where('status', isEqualTo: 'published').orderBy('startAt').limit(50).snapshots(),
           builder: (context, snapshot) {
-            if (snapshot.hasError) return const Center(child: Text('Events could not be loaded.'));
-            if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
-            if (snapshot.data!.docs.isEmpty) return const _EmptyEvents();
+            final docs = snapshot.data?.docs ?? [];
+            final showMessage =
+                snapshot.hasError || !snapshot.hasData || docs.isEmpty;
+
             return ListView.builder(
               padding: const EdgeInsets.all(16),
-              itemCount: snapshot.data!.docs.length + 1,
+              itemCount: 2 + (showMessage ? 1 : docs.length),
               itemBuilder: (context, index) {
                 if (index == 0) {
                   return Container(
@@ -122,7 +123,46 @@ class EventsScreen extends StatelessWidget {
                   );
                 }
 
-                final document = snapshot.data!.docs[index - 1];
+                if (index == 1) {
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 17),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(16),
+                      child: Image.asset(
+                        'assets/images/tacia/events/event_banner.jpg',
+                        width: double.infinity,
+                        height: 145,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) =>
+                            const SizedBox.shrink(),
+                      ),
+                    ),
+                  );
+                }
+
+                if (snapshot.hasError) {
+                  return const Padding(
+                    padding: EdgeInsets.all(24),
+                    child: Center(
+                      child: Text('Events could not be loaded.'),
+                    ),
+                  );
+                }
+
+                if (!snapshot.hasData) {
+                  return const Padding(
+                    padding: EdgeInsets.all(24),
+                    child: Center(
+                      child: CircularProgressIndicator(),
+                    ),
+                  );
+                }
+
+                if (docs.isEmpty) {
+                  return const _EmptyEvents();
+                }
+
+                final document = docs[index - 2];
                 final data = document.data();
                 final rawDate = data['startAt'];
                 final date = rawDate is Timestamp ? DateFormat('d MMM yyyy · HH:mm').format(rawDate.toDate()) : 'Date to be announced';

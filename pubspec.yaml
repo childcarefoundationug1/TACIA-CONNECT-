@@ -26,6 +26,11 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/images/tacia/home/
+    - assets/images/tacia/explore/
+    - assets/images/tacia/programmes/
+    - assets/images/tacia/community/
+    - assets/images/tacia/events/
     - assets/brand/tacia_connect_logo.png
     - assets/brand/tacia_official_logo.jpg
     - assets/brand/tacia_connect_reveal.mp4

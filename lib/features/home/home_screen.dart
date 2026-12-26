@@ -91,6 +91,24 @@ class HomeScreen extends StatelessWidget {
                   SizedBox(width: double.infinity, child: FilledButton.icon(style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: Brand.deepPurple, padding: const EdgeInsets.symmetric(vertical: 14)), onPressed: onOpenJoin, icon: const Icon(Icons.diversity_3_outlined), label: const Text('JOIN TACIA', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: .5)))),
                 ]),
               ),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  Expanded(
+                    child: _HomePhoto(
+                      asset: 'assets/images/tacia/home/featured_activity.jpg',
+                      label: 'TACIA ACTIVITIES',
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _HomePhoto(
+                      asset: 'assets/images/tacia/home/org_highlights.jpg',
+                      label: 'OUR COMMUNITY',
+                    ),
+                  ),
+                ],
+              ),
               const SizedBox(height: 23),
               const _Heading('Discover TACIA', 'Learn about our work and the people behind it.'),
               const SizedBox(height: 11),
@@ -138,6 +156,63 @@ class HomeScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+class _HomePhoto extends StatelessWidget {
+  const _HomePhoto({
+    required this.asset,
+    required this.label,
+  });
+
+  final String asset;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+        borderRadius: BorderRadius.circular(15),
+        child: SizedBox(
+          height: 112,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Image.asset(
+                asset,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Container(
+                  color: Brand.surface,
+                  child: const Icon(Icons.image_outlined, color: Brand.muted),
+                ),
+              ),
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Colors.transparent,
+                      Colors.black.withValues(alpha: 0.75),
+                    ],
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 9,
+                right: 7,
+                bottom: 9,
+                child: Text(
+                  label,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 9,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 0.6,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
 }
 
 class _Heading extends StatelessWidget {
