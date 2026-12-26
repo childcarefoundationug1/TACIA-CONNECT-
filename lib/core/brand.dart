@@ -25,7 +25,7 @@ abstract final class Brand {
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
         colors: [
-          Color(0xFF21182F).withValues(alpha: prominent ? .96 : .88),
+          const Color(0xFF21182F).withValues(alpha: prominent ? .96 : .88),
           const Color(0xFF120F1C),
           const Color(0xFF09080F),
         ],

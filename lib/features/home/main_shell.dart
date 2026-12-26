@@ -91,7 +91,6 @@ class _TaciaNavigationDock extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onSelected;
 
-  static const Color _dock = Color(0xFF090711);
   static const Color _border = Color(0xFF292235);
   static const Color _selected = Color(0xFF9A72C7);
   static const Color _inactive = Color(0xFF898493);
