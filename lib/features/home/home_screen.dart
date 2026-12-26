@@ -586,14 +586,6 @@ class _MiniFeature extends StatelessWidget {
   }
 }
 
-class _EmptyNote extends StatelessWidget {
-  const _EmptyNote(this.text);
-  final String text;
-  @override
-  Widget build(BuildContext context) => Container(width: double.infinity, padding: const EdgeInsets.all(14), decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(14), border: Border.all(color: Brand.border)), child: Text(text, style: const TextStyle(color: Brand.muted, fontSize: 12, height: 1.45)));
-}
-
-
 class _HiddenAdminTapTarget extends StatefulWidget {
   const _HiddenAdminTapTarget({required this.onAuthorized});
 
