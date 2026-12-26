@@ -210,10 +210,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 children: [
                   Container(
                     padding: const EdgeInsets.all(19),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF100D19),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: Brand.border),
+                    decoration: Brand.glassDecoration(
+                      radius: 20,
+                      prominent: true,
                     ),
                     child: Column(
                       children: [

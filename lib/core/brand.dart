@@ -15,6 +15,37 @@ abstract final class Brand {
   static const border = Color(0xFF2A2337);
   static const text = Color(0xFFF2EEF8);
 
+  /// Lightweight glossy surface using gradients, not blur filters.
+  static BoxDecoration glassDecoration({
+    double radius = 18,
+    bool prominent = false,
+  }) {
+    return BoxDecoration(
+      gradient: LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [
+          Color(0xFF21182F).withValues(alpha: prominent ? .96 : .88),
+          const Color(0xFF120F1C),
+          const Color(0xFF09080F),
+        ],
+      ),
+      borderRadius: BorderRadius.circular(radius),
+      border: Border.all(
+        color: purpleBright.withValues(alpha: prominent ? .42 : .25),
+        width: prominent ? 1.0 : .8,
+      ),
+      boxShadow: [
+        BoxShadow(
+          color: purple.withValues(alpha: prominent ? .13 : .07),
+          blurRadius: prominent ? 17 : 11,
+          spreadRadius: -5,
+          offset: const Offset(0, 5),
+        ),
+      ],
+    );
+  }
+
   static ThemeData theme() {
     final scheme = ColorScheme.fromSeed(
       seedColor: purple,

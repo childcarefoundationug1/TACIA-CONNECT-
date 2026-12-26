@@ -68,10 +68,9 @@ class _ProgrammesScreenState extends State<ProgrammesScreen> {
         children: [
           Container(
             padding: const EdgeInsets.all(19),
-            decoration: BoxDecoration(
-              color: const Color(0xFF100D19),
-              borderRadius: BorderRadius.circular(19),
-              border: Border.all(color: Brand.border),
+            decoration: Brand.glassDecoration(
+              radius: 19,
+              prominent: true,
             ),
             child: const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -216,11 +215,7 @@ class _ProgrammesScreenState extends State<ProgrammesScreen> {
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(17),
-            decoration: BoxDecoration(
-              color: const Color(0xFF100D19),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Brand.border),
-            ),
+            decoration: Brand.glassDecoration(radius: 16),
             child: const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -272,10 +267,9 @@ class _ProgrammeDetailScreen extends StatelessWidget {
         children: [
           Container(
             padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: const Color(0xFF100D19),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: Brand.border),
+            decoration: Brand.glassDecoration(
+              radius: 20,
+              prominent: true,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -464,11 +458,7 @@ class _DetailSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Brand.border),
-      ),
+      decoration: Brand.glassDecoration(radius: 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -555,10 +545,7 @@ class _ProgrammeLink extends StatelessWidget {
         borderRadius: BorderRadius.circular(15),
         child: Container(
           padding: const EdgeInsets.all(15),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(15),
-            border: Border.all(color: Brand.border),
-          ),
+          decoration: Brand.glassDecoration(radius: 15),
           child: Row(
             children: [
               Icon(icon, color: Brand.purpleBright, size: 27),
@@ -619,10 +606,7 @@ class _AreaCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(15),
         child: Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(15),
-            border: Border.all(color: Brand.border),
-          ),
+          decoration: Brand.glassDecoration(radius: 15),
           child: Row(
             children: [
               if (area.imageAsset != null)

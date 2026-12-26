@@ -50,10 +50,9 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             padding: const EdgeInsets.fromLTRB(18, 8, 18, 16),
             child: Container(
               padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: const Color(0xFF120D1B),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: Brand.border),
+              decoration: Brand.glassDecoration(
+                radius: 20,
+                prominent: true,
               ),
               child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -274,10 +273,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                             },
                             child: Container(
                               padding: const EdgeInsets.all(14),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(17),
-                                border: Border.all(color: Brand.border),
-                              ),
+                              decoration: Brand.glassDecoration(radius: 17),
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -493,10 +489,9 @@ class _TalentProfileContent extends StatelessWidget {
       children: [
         Container(
           padding: const EdgeInsets.fromLTRB(20, 25, 20, 22),
-          decoration: BoxDecoration(
-            color: const Color(0xFF120D1B),
-            borderRadius: BorderRadius.circular(21),
-            border: Border.all(color: Brand.border),
+          decoration: Brand.glassDecoration(
+            radius: 21,
+            prominent: true,
           ),
           child: Column(
             children: [
@@ -582,11 +577,7 @@ class _TalentProfileContent extends StatelessWidget {
         Container(
           width: double.infinity,
           padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: Brand.surface,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Brand.border),
-          ),
+          decoration: Brand.glassDecoration(radius: 16),
           child: Text(
             bio.isEmpty
                 ? 'This member has not added a talent biography yet.'

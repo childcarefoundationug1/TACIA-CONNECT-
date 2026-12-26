@@ -47,18 +47,9 @@ class HomeScreen extends StatelessWidget {
             children: [
               Container(
                 padding: const EdgeInsets.all(22),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      Color(0xFF211632),
-                      Color(0xFF120D1B),
-                      Color(0xFF0D0B15),
-                    ],
-                  ),
-                  borderRadius: BorderRadius.circular(23),
-                  border: Border.all(color: Brand.border),
+                decoration: Brand.glassDecoration(
+                  radius: 23,
+                  prominent: true,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -117,19 +108,9 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(height: 22),
               Container(
                 padding: const EdgeInsets.all(21),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF15101F),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: Brand.purple.withValues(alpha: .65),
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Brand.purple.withValues(alpha: .10),
-                      blurRadius: 18,
-                      spreadRadius: -4,
-                    ),
-                  ],
+                decoration: Brand.glassDecoration(
+                  radius: 20,
+                  prominent: true,
                 ),
                 child: const Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -546,7 +527,49 @@ class _ActionTile extends StatelessWidget {
   final VoidCallback? onTap;
   final bool accent;
   @override
-  Widget build(BuildContext context) => Padding(padding: const EdgeInsets.only(bottom: 8), child: Material(color: accent ? Brand.deepPurple.withValues(alpha: .42) : Theme.of(context).cardColor, borderRadius: BorderRadius.circular(15), child: InkWell(onTap: onTap, borderRadius: BorderRadius.circular(15), child: Container(padding: const EdgeInsets.all(14), decoration: BoxDecoration(borderRadius: BorderRadius.circular(15), border: Border.all(color: accent ? Brand.purple : Brand.border)), child: Row(children: [Icon(icon, color: Brand.purpleBright, size: 25), const SizedBox(width: 12), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: const TextStyle(fontWeight: FontWeight.w900)), const SizedBox(height: 3), Text(detail, style: const TextStyle(color: Brand.muted, fontSize: 11, height: 1.4))])), const SizedBox(width: 5), const Icon(Icons.arrow_forward_ios, size: 14, color: Brand.muted)])))));
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Material(
+          color: Colors.transparent,
+          borderRadius: BorderRadius.circular(15),
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(15),
+            child: Container(
+              padding: const EdgeInsets.all(14),
+              decoration: Brand.glassDecoration(
+                radius: 15,
+                prominent: accent,
+              ),
+              child: Row(
+                children: [
+                  Icon(icon, color: Brand.purpleBright, size: 25),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(title, style: const TextStyle(fontWeight: FontWeight.w900)),
+                        const SizedBox(height: 3),
+                        Text(
+                          detail,
+                          style: const TextStyle(
+                            color: Brand.muted,
+                            fontSize: 11,
+                            height: 1.4,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 5),
+                  const Icon(Icons.arrow_forward_ios, size: 14, color: Brand.muted),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
 }
 
 class _HiddenAdminTapTarget extends StatefulWidget {

@@ -81,10 +81,9 @@ class _CommunityScreenState extends State<CommunityScreen> {
               width: double.infinity,
               margin: const EdgeInsets.fromLTRB(14, 12, 14, 2),
               padding: const EdgeInsets.all(17),
-              decoration: BoxDecoration(
-                color: Brand.backgroundRaised,
-                borderRadius: BorderRadius.circular(17),
-                border: Border.all(color: Brand.border),
+              decoration: Brand.glassDecoration(
+                radius: 17,
+                prominent: true,
               ),
               child: Row(
                 children: [
@@ -194,7 +193,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
               padding: const EdgeInsets.all(14),
               child: Container(
                 padding: const EdgeInsets.all(13),
-                decoration: BoxDecoration(color: Brand.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: Brand.border)),
+                decoration: Brand.glassDecoration(radius: 16, prominent: true),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -250,7 +249,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
                       return Container(
                         margin: const EdgeInsets.only(bottom: 10),
                         padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(color: Brand.surface, borderRadius: BorderRadius.circular(15), border: Border.all(color: Brand.border)),
+                        decoration: Brand.glassDecoration(radius: 15),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -315,11 +314,7 @@ class _CommunityPathway extends StatelessWidget {
     return Container(
       width: 158,
       margin: const EdgeInsets.only(right: 9),
-      decoration: BoxDecoration(
-        color: Brand.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Brand.border),
-      ),
+      decoration: Brand.glassDecoration(radius: 14),
       child: Material(
         color: Colors.transparent,
         child: InkWell(

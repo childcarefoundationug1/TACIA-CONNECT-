@@ -111,11 +111,26 @@ class _TaciaNavigationDock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: const BoxDecoration(
-        color: _dock,
-        border: Border(
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color(0xFF21182D),
+            Color(0xFF100D18),
+            Color(0xFF08070D),
+          ],
+        ),
+        border: const Border(
           top: BorderSide(color: _border, width: 0.8),
         ),
+        boxShadow: [
+          BoxShadow(
+            color: Brand.purple.withValues(alpha: .10),
+            blurRadius: 16,
+            offset: const Offset(0, -4),
+          ),
+        ],
       ),
       child: SafeArea(
         top: false,
@@ -183,15 +198,31 @@ class _DockButton extends StatelessWidget {
           margin: const EdgeInsets.symmetric(horizontal: 2),
           padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 2),
           decoration: BoxDecoration(
-            color: selected
-                ? selectedColor.withValues(alpha: 0.10)
-                : Colors.transparent,
+            gradient: selected
+                ? LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      selectedColor.withValues(alpha: .23),
+                      selectedColor.withValues(alpha: .07),
+                    ],
+                  )
+                : null,
             borderRadius: BorderRadius.circular(13),
             border: Border.all(
               color: selected
-                  ? selectedColor.withValues(alpha: 0.28)
+                  ? selectedColor.withValues(alpha: .38)
                   : Colors.transparent,
             ),
+            boxShadow: selected
+                ? [
+                    BoxShadow(
+                      color: selectedColor.withValues(alpha: .10),
+                      blurRadius: 10,
+                      spreadRadius: -4,
+                    ),
+                  ]
+                : null,
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
