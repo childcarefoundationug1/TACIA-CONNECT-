@@ -163,7 +163,7 @@ class _SignInScreenState extends State<SignInScreen> {
         children: [
           const Positioned.fill(
             child: DecoratedBox(
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
