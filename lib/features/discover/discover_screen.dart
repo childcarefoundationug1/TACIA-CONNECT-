@@ -160,11 +160,11 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(18, 0, 18, 8),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(18, 0, 18, 8),
             child: Row(
               children: [
-                const Text(
+                Text(
                   'Discover your interests',
                   style: TextStyle(
                     fontSize: 14,
@@ -618,7 +618,7 @@ class _CategoryGraphic extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Brand.raised,
+            Brand.surfaceRaised,
             Brand.deepPurple,
             Brand.surface,
           ],
@@ -1063,7 +1063,7 @@ bool _matchesCategory(String value, String selected) {
 
   return aliases[b]?.any((alias) {
         final pattern = RegExp(
-          '(^|[\\s,/&|])${RegExp.escape(alias)}([\\s,/&|]|$)',
+          '(^|[\\s,/&|])${RegExp.escape(alias)}([\\s,/&|]|\$)',
         );
         return pattern.hasMatch(a);
       }) ?? false;
