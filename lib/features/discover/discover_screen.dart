@@ -126,7 +126,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               width: double.infinity,
               padding: const EdgeInsets.all(22),
               decoration: Brand.glassDecoration(radius: 22),
-              child: Column(
+              child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Icon(
@@ -524,72 +524,6 @@ class _ExploreMessage extends StatelessWidget {
       ),
     );
   }
-}
-
-bool _matchesCategory(String value, String selected) {
-  final a = value.toLowerCase().trim();
-  final b = selected.toLowerCase().trim();
-
-  if (a == b) return true;
-
-  const aliases = <String, List<String>>{
-    'creative arts': [
-      'music', 'dance', 'writing', 'drama', 'comedy', 'art',
-      'performing arts', 'fashion', 'design',
-    ],
-    'leadership & entrepreneurship': [
-      'leadership', 'entrepreneurship', 'entrepreneur', 'business',
-      'public speaking', 'management',
-    ],
-    'technology & innovation': [
-      'science', 'science & innovation', 'technology', 'innovation',
-      'coding', 'programming', 'digital', 'ict',
-      'scientific exhibitions',
-    ],
-    'sports & athletics': [
-      'sports', 'football', 'basketball', 'volleyball',
-      'athletics', 'chess', 'running',
-    ],
-    'education & intellectual development': [
-      'education', 'intellectual development', 'learning',
-      'debate', 'essay writing', 'research', 'academic',
-      'public speaking',
-    ],
-    'media & communication': [
-      'media', 'communication', 'journalism', 'photography',
-      'videography', 'broadcasting', 'content creation',
-    ],
-    'mentorship & guidance': [
-      'mentorship', 'mentorship & guidance', 'guidance',
-      'coaching', 'mentoring',
-    ],
-    'community development': [
-      'community', 'volunteering', 'social impact',
-    ],
-    'talent & achievement': [
-      'talent', 'achievement', 'performance',
-      'talent development', 'creative development',
-    ],
-    'capacity building': [
-      'training', 'workshops', 'seminars',
-    ],
-    'intellectual development': [
-      'public speaking', 'debate', 'essay writing', 'leadership',
-    ],
-    'sports': ['football', 'basketball', 'volleyball', 'athletics', 'chess'],
-    'science & innovation': [
-      'science', 'technology', 'innovation', 'scientific exhibitions',
-    ],
-    'mentorship': ['guidance', 'coaching', 'mentoring'],
-    'talent development': ['talent', 'performance', 'creative development'],
-  };
-
-  return aliases[b]?.any((alias) {
-        final pattern = RegExp(
-          '(^|[\\s,/&|])${RegExp.escape(alias)}([\\s,/&|]|\$)',
-        );
-        return pattern.hasMatch(a);
-      }) ?? false;
 }
 
 String _text(dynamic value) => value is String ? value : '';

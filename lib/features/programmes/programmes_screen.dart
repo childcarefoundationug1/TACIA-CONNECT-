@@ -6,9 +6,7 @@ import 'programme_data.dart';
 
 import '../../core/brand.dart';
 import '../../core/firebase_services.dart';
-import '../events/events_screen.dart';
 import '../join/join_tacia_screen.dart';
-import '../opportunities/opportunities_screen.dart';
 
 class ProgrammesScreen extends StatefulWidget {
   const ProgrammesScreen({super.key});
@@ -1127,71 +1125,6 @@ class _DetailBullet extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _ProgrammeLink extends StatelessWidget {
-  const _ProgrammeLink({
-    required this.icon,
-    required this.title,
-    required this.description,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String title;
-  final String description;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Theme.of(context).cardColor,
-      borderRadius: BorderRadius.circular(15),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(15),
-        child: Container(
-          padding: const EdgeInsets.all(15),
-          decoration: Brand.glassDecoration(radius: 15),
-          child: Row(
-            children: [
-              Icon(icon, color: Brand.purpleBright, size: 27),
-              const SizedBox(width: 13),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w900,
-                        fontSize: 14,
-                      ),
-                    ),
-                    const SizedBox(height: 5),
-                    Text(
-                      description,
-                      style: const TextStyle(
-                        color: Brand.muted,
-                        fontSize: 11,
-                        height: 1.45,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              const Icon(
-                Icons.arrow_forward_ios,
-                size: 13,
-                color: Brand.muted,
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }
