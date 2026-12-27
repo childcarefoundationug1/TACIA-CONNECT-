@@ -360,9 +360,9 @@ class _ProgrammeCategoryCard extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 9),
-                      Text(
+                      const Text(
                         'VIEW ALL  →',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: Brand.purpleBright,
                           fontSize: 9,
                           fontWeight: FontWeight.w900,

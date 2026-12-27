@@ -199,6 +199,23 @@ class AdminTaciaApplicationsScreen extends StatelessWidget {
       );
 }
 
+String _prettyType(dynamic value) {
+  if (value is! String || value.isEmpty) return 'TACIA application';
+  return value == 'club' ? 'TACIA Club' : '${value[0].toUpperCase()}${value.substring(1)}';
+}
+
+String _prettyStatus(dynamic value) {
+  switch (value) {
+    case 'submitted': return 'Submitted';
+    case 'under_review': return 'Under review';
+    case 'more_information_required': return 'More information required';
+    case 'shortlisted': return 'Shortlisted';
+    case 'approved': return 'Approved';
+    case 'declined': return 'Declined';
+    default: return 'Status unavailable';
+  }
+}
+
 Widget _applicationDetail(IconData icon, String value) => Padding(
       padding: const EdgeInsets.only(bottom: 5),
       child: Row(
