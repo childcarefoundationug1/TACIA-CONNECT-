@@ -15,17 +15,90 @@ class DiscoverScreen extends StatefulWidget {
 class _DiscoverScreenState extends State<DiscoverScreen> {
   final _search = TextEditingController();
   String _category = 'All';
+  String? _selectedExplorePathway;
 
   static const _categories = [
     'All',
     'Creative Arts',
-    'Intellectual Development',
-    'Sports',
-    'Science & Innovation',
-    'Mentorship',
-    'Capacity Building',
-    'Talent Development',
+    'Leadership & Entrepreneurship',
+    'Technology & Innovation',
+    'Sports & Athletics',
+    'Education & Intellectual Development',
+    'Media & Communication',
     'Community Development',
+    'Mentorship & Guidance',
+    'Talent & Achievement',
+    'Capacity Building',
+  ];
+
+  static const _exploreCategories = [
+    _ExploreCategory(
+      title: 'Music & Performing Arts',
+      filterCategory: 'Creative Arts',
+      description: 'Discover voices, performers and creative expression.',
+      imageAsset: 'assets/images/tacia/explore/music_performing_arts.jpg',
+      icon: Icons.mic_rounded,
+    ),
+    _ExploreCategory(
+      title: 'Leadership & Entrepreneurship',
+      filterCategory: 'Leadership & Entrepreneurship',
+      description: 'Build confidence, lead ideas and create opportunities.',
+      imageAsset: 'assets/images/tacia/explore/leadership_entrepreneurship.jpg',
+      icon: Icons.leaderboard_rounded,
+    ),
+    _ExploreCategory(
+      title: 'Technology & Innovation',
+      filterCategory: 'Technology & Innovation',
+      description: 'Explore digital skills, inventive thinking and technology.',
+      icon: Icons.devices_rounded,
+    ),
+    _ExploreCategory(
+      title: 'Sports & Athletics',
+      filterCategory: 'Sports & Athletics',
+      description: 'Celebrate discipline, teamwork and sporting ability.',
+      icon: Icons.sports_soccer_rounded,
+    ),
+    _ExploreCategory(
+      title: 'Arts, Fashion & Design',
+      filterCategory: 'Creative Arts',
+      description: 'Explore imagination, style and visual creativity.',
+      icon: Icons.design_services_rounded,
+    ),
+    _ExploreCategory(
+      title: 'Education & Intellectual Development',
+      filterCategory: 'Education & Intellectual Development',
+      description: 'Learn, exchange ideas and develop your knowledge.',
+      imageAsset: 'assets/images/tacia/explore/education_intellectual.jpg',
+      icon: Icons.menu_book_rounded,
+    ),
+    _ExploreCategory(
+      title: 'Media & Communication',
+      filterCategory: 'Media & Communication',
+      description: 'Share stories, communicate ideas and inform communities.',
+      imageAsset: 'assets/images/tacia/explore/media_communication.jpg',
+      icon: Icons.camera_alt_rounded,
+    ),
+    _ExploreCategory(
+      title: 'Community Development',
+      filterCategory: 'Community Development',
+      description: 'Connect with people and make a positive difference.',
+      imageAsset: 'assets/images/tacia/explore/community_development.jpg',
+      icon: Icons.groups_rounded,
+    ),
+    _ExploreCategory(
+      title: 'Mentorship & Guidance',
+      filterCategory: 'Mentorship & Guidance',
+      description: 'Learn from others and grow through meaningful guidance.',
+      imageAsset: 'assets/images/tacia/explore/mentorship_guidance.jpg',
+      icon: Icons.support_agent_rounded,
+    ),
+    _ExploreCategory(
+      title: 'Talent & Achievement',
+      filterCategory: 'Talent & Achievement',
+      description: 'Recognise potential, celebrate progress and achievement.',
+      imageAsset: 'assets/images/tacia/explore/talent_achievement.jpg',
+      icon: Icons.workspace_premium_rounded,
+    ),
   ];
 
   @override
@@ -88,18 +161,51 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(18, 0, 18, 13),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(16),
-              child: Image.asset(
-                'assets/images/tacia/explore/featured_initiative.jpg',
-                width: double.infinity,
-                height: 112,
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-              ),
+            padding: const EdgeInsets.fromLTRB(18, 0, 18, 8),
+            child: Row(
+              children: [
+                const Text(
+                  'Discover your interests',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                const Spacer(),
+                const Text(
+                  '10 pathways',
+                  style: TextStyle(
+                    color: Brand.muted,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
             ),
           ),
+          SizedBox(
+            height: 222,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 18),
+              itemCount: _exploreCategories.length,
+              separatorBuilder: (_, __) => const SizedBox(width: 11),
+              itemBuilder: (context, index) {
+                final category = _exploreCategories[index];
+                return _ExploreCategoryCard(
+                  category: category,
+                  selected: _selectedExplorePathway == category.title,
+                  onTap: () {
+                    setState(() {
+                      _category = category.filterCategory;
+                      _selectedExplorePathway = category.title;
+                    });
+                  },
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 12),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 18),
             child: TextField(
@@ -157,7 +263,10 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                   child: ChoiceChip(
                     label: Text(category),
                     selected: selected,
-                    onSelected: (_) => setState(() => _category = category),
+                    onSelected: (_) => setState(() {
+                      _category = category;
+                      _selectedExplorePathway = null;
+                    }),
                     labelStyle: TextStyle(
                       color: selected ? Colors.white : Brand.muted,
                       fontSize: 11,
@@ -380,6 +489,173 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                   ],
                 );
               },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+
+class _ExploreCategory {
+  const _ExploreCategory({
+    required this.title,
+    required this.filterCategory,
+    required this.description,
+    required this.icon,
+    this.imageAsset,
+  });
+
+  final String title;
+  final String filterCategory;
+  final String description;
+  final String? imageAsset;
+  final IconData icon;
+}
+
+class _ExploreCategoryCard extends StatelessWidget {
+  const _ExploreCategoryCard({
+    required this.category,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final _ExploreCategory category;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 205,
+      child: Material(
+        color: Brand.surface,
+        borderRadius: BorderRadius.circular(17),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(17),
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(17),
+              border: Border.all(
+                color: selected ? Brand.purpleBright : Brand.border,
+                width: selected ? 1.5 : 1,
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ClipRRect(
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(16),
+                  ),
+                  child: SizedBox(
+                    height: 112,
+                    width: double.infinity,
+                    child: category.imageAsset != null
+                        ? Image.asset(
+                            category.imageAsset!,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) =>
+                                _CategoryGraphic(icon: category.icon),
+                          )
+                        : _CategoryGraphic(icon: category.icon),
+                  ),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 10, 12, 9),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          category.title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            height: 1.2,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                        const SizedBox(height: 5),
+                        Expanded(
+                          child: Text(
+                            category.description,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Brand.muted,
+                              fontSize: 10,
+                              height: 1.35,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CategoryGraphic extends StatelessWidget {
+  const _CategoryGraphic({required this.icon});
+
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Brand.raised,
+            Brand.deepPurple,
+            Brand.surface,
+          ],
+        ),
+      ),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Positioned(
+            top: -34,
+            right: -20,
+            child: Container(
+              width: 125,
+              height: 125,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: Brand.purpleBright.withValues(alpha: 0.18),
+                  width: 16,
+                ),
+              ),
+            ),
+          ),
+          Container(
+            width: 65,
+            height: 65,
+            decoration: BoxDecoration(
+              color: Brand.surface.withValues(alpha: 0.8),
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: Brand.purpleBright.withValues(alpha: 0.55),
+              ),
+            ),
+            child: Icon(
+              icon,
+              size: 33,
+              color: Brand.purpleBright,
             ),
           ),
         ],
@@ -734,27 +1010,63 @@ bool _matchesCategory(String value, String selected) {
   if (a == b) return true;
 
   const aliases = <String, List<String>>{
-    'creative arts': ['music', 'dance', 'writing', 'drama', 'comedy', 'art'],
-    'intellectual development': [
+    'creative arts': [
+      'music', 'dance', 'writing', 'drama', 'comedy', 'art',
+      'performing arts', 'fashion', 'design',
+    ],
+    'leadership & entrepreneurship': [
+      'leadership', 'entrepreneurship', 'entrepreneur', 'business',
+      'public speaking', 'management',
+    ],
+    'technology & innovation': [
+      'science', 'science & innovation', 'technology', 'innovation',
+      'coding', 'programming', 'digital', 'ict',
+      'scientific exhibitions',
+    ],
+    'sports & athletics': [
+      'sports', 'football', 'basketball', 'volleyball',
+      'athletics', 'chess', 'running',
+    ],
+    'education & intellectual development': [
+      'education', 'intellectual development', 'learning',
+      'debate', 'essay writing', 'research', 'academic',
       'public speaking',
-      'debate',
-      'essay writing',
-      'leadership',
+    ],
+    'media & communication': [
+      'media', 'communication', 'journalism', 'photography',
+      'videography', 'broadcasting', 'content creation',
+    ],
+    'mentorship & guidance': [
+      'mentorship', 'mentorship & guidance', 'guidance',
+      'coaching', 'mentoring',
+    ],
+    'community development': [
+      'community', 'volunteering', 'social impact',
+    ],
+    'talent & achievement': [
+      'talent', 'achievement', 'performance',
+      'talent development', 'creative development',
+    ],
+    'capacity building': [
+      'training', 'workshops', 'seminars',
+    ],
+    'intellectual development': [
+      'public speaking', 'debate', 'essay writing', 'leadership',
     ],
     'sports': ['football', 'basketball', 'volleyball', 'athletics', 'chess'],
     'science & innovation': [
-      'science',
-      'technology',
-      'innovation',
-      'scientific exhibitions',
+      'science', 'technology', 'innovation', 'scientific exhibitions',
     ],
     'mentorship': ['guidance', 'coaching', 'mentoring'],
-    'capacity building': ['training', 'workshops', 'seminars'],
     'talent development': ['talent', 'performance', 'creative development'],
-    'community development': ['community', 'volunteering', 'social impact'],
   };
 
-  return aliases[b]?.any((alias) => a == alias) ?? false;
+  return aliases[b]?.any((alias) {
+        final pattern = RegExp(
+          '(^|[\\s,/&|])${RegExp.escape(alias)}([\\s,/&|]|$)',
+        );
+        return pattern.hasMatch(a);
+      }) ?? false;
 }
 
 String _text(dynamic value) => value is String ? value : '';
