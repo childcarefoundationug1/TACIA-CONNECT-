@@ -13,20 +13,6 @@ class DiscoverScreen extends StatefulWidget {
 }
 
 class _DiscoverScreenState extends State<DiscoverScreen> {
-  final _search = TextEditingController();
-  String _category = 'All';
-
-  static const _categories = [
-    'All',
-    'Creative Arts',
-    'Leadership & Entrepreneurship',
-    'Education & Intellectual Development',
-    'Community Development',
-    'Mentorship & Guidance',
-    'Talent & Achievement',
-    'Capacity Building',
-  ];
-
   static const _exploreCategories = [
     _ExploreCategory(
       title: 'Music & Performing Arts',
@@ -59,12 +45,6 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       imageAsset: 'assets/images/tacia/explore/talent_achievement.jpg',
     ),
   ];
-
-  @override
-  void dispose() {
-    _search.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -140,301 +120,54 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               }).toList(),
             ),
           ),
-          const Padding(
-            padding: EdgeInsets.fromLTRB(18, 0, 18, 10),
-            child: Text(
-              'Find TACIA talents',
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w900,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 2, 16, 18),
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(22),
+              decoration: Brand.glassDecoration(radius: 22),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(
+                    Icons.explore_outlined,
+                    color: Brand.purpleBright,
+                    size: 27,
+                  ),
+                  const SizedBox(height: 15),
+                  const Text(
+                    'EXPLORE INSPIRATION',
+                    style: TextStyle(
+                      color: Brand.purpleBright,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 1.8,
+                    ),
+                  ),
+                  const SizedBox(height: 9),
+                  const Text(
+                    'KEEP EXPLORING. KEEP DISCOVERING. KEEP GROWING.',
+                    style: TextStyle(
+                      fontSize: 19,
+                      height: 1.3,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  const SizedBox(height: 9),
+                  const Text(
+                    'Every journey begins with curiosity. Discover your '
+                    'strengths, embrace your interests and let your talents '
+                    'open doors to new possibilities.',
+                    style: TextStyle(
+                      color: Brand.muted,
+                      fontSize: 12,
+                      height: 1.6,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18),
-            child: TextField(
-              controller: _search,
-              onChanged: (_) => setState(() {}),
-              decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search),
-                hintText: 'Search name, skill or location',
-                suffixIcon: _search.text.isEmpty
-                    ? null
-                    : IconButton(
-                        tooltip: 'Clear search',
-                        onPressed: () {
-                          _search.clear();
-                          setState(() {});
-                        },
-                        icon: const Icon(Icons.close),
-                      ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 15),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18),
-            child: Row(
-              children: [
-                const Text(
-                  'Explore by interest',
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const Spacer(),
-                Text(
-                  _category == 'All' ? 'All talents' : _category,
-                  style: const TextStyle(
-                    color: Brand.muted,
-                    fontSize: 10,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 9),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            child: Wrap(
-              spacing: 7,
-              runSpacing: 7,
-              children: _categories.map((category) {
-                final selected = _category == category;
-                return ChoiceChip(
-                  label: Text(category),
-                  selected: selected,
-                  onSelected: (_) => setState(() {
-                    _category = category;
-                  }),
-                  labelStyle: TextStyle(
-                    color: selected ? Colors.white : Brand.muted,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                  ),
-                  selectedColor: Brand.deepPurple,
-                  backgroundColor: Brand.surface,
-                  side: BorderSide(
-                    color: selected ? Brand.purple : Brand.border,
-                  ),
-                );
-              }).toList(),
-            ),
-          ),
-          const SizedBox(height: 12),
-          StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-              stream: AppServices.talents
-                  .where('status', isEqualTo: 'published')
-                  .orderBy('updatedAt', descending: true)
-                  .limit(60)
-                  .snapshots(),
-              builder: (context, snapshot) {
-                if (snapshot.hasError) {
-                  return const _ExploreMessage(
-                    icon: Icons.cloud_off_outlined,
-                    title: 'Talents are temporarily unavailable',
-                    message: 'Please try again later.',
-                  );
-                }
-
-                if (!snapshot.hasData) {
-                  return const SizedBox(
-                    height: 100,
-                    child: Center(
-                      child: CircularProgressIndicator(),
-                    ),
-                  );
-                }
-
-                final query = _search.text.trim().toLowerCase();
-
-                final documents = snapshot.data!.docs.where((document) {
-                  final data = document.data();
-                  final categories = _stringList(data['categories']);
-
-                  final matchesCategory = _category == 'All' ||
-                      categories.any(
-                        (value) => _matchesCategory(value, _category),
-                      );
-
-                  final haystack = [
-                    _text(data['displayName']),
-                    _text(data['headline']),
-                    _text(data['location']),
-                    _text(data['bio']),
-                    ...categories,
-                  ].join(' ').toLowerCase();
-
-                  return matchesCategory && haystack.contains(query);
-                }).toList();
-
-                if (documents.isEmpty) {
-                  return _ExploreMessage(
-                    icon: Icons.search_off_outlined,
-                    title: query.isEmpty && _category == 'All'
-                        ? 'No published talents yet'
-                        : 'No matching talents found',
-                    message: query.isEmpty && _category == 'All'
-                        ? 'Published talent profiles will appear here.'
-                        : 'Try another search or choose a different category.',
-                  );
-                }
-
-                return Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 2, 16, 22),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(2, 0, 2, 12),
-                      child: Text(
-                        '${documents.length} ${documents.length == 1 ? 'talent profile' : 'talent profiles'}',
-                        style: const TextStyle(
-                          color: Brand.muted,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                    ...documents.map((document) {
-                      final data = document.data();
-                      final name = _text(data['displayName']).trim().isEmpty
-                          ? 'TACIA member'
-                          : _text(data['displayName']).trim();
-                      final headline = _text(data['headline']).trim();
-                      final location = _text(data['location']).trim();
-                      final categories = _stringList(data['categories']);
-                      final photoPath = data['photoPath'];
-
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 11),
-                        child: Material(
-                          color: Brand.surface,
-                          borderRadius: BorderRadius.circular(17),
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(17),
-                            onTap: () {
-                              Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => TalentDetailsScreen(
-                                    talentId: document.id,
-                                    talent: data,
-                                  ),
-                                ),
-                              );
-                            },
-                            child: Container(
-                              padding: const EdgeInsets.all(14),
-                              decoration: Brand.glassDecoration(radius: 17),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  CircleAvatar(
-                                    radius: 29,
-                                    backgroundColor: Brand.surfaceRaised,
-                                    child: ClipOval(
-                                      child: photoPath is String &&
-                                              photoPath.isNotEmpty
-                                          ? SecureStorageImage(
-                                              path: photoPath,
-                                              width: 58,
-                                              height: 58,
-                                              placeholder: _AvatarFallback(
-                                                name: name,
-                                              ),
-                                            )
-                                          : _AvatarFallback(name: name),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 13),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          name,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w900,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 4),
-                                        Text(
-                                          headline.isEmpty
-                                              ? 'TACIA talent'
-                                              : headline,
-                                          maxLines: 2,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(
-                                            color: Brand.muted,
-                                            fontSize: 11,
-                                          ),
-                                        ),
-                                        if (location.isNotEmpty) ...[
-                                          const SizedBox(height: 6),
-                                          Row(
-                                            children: [
-                                              const Icon(
-                                                Icons.location_on_outlined,
-                                                size: 13,
-                                                color: Brand.purpleBright,
-                                              ),
-                                              const SizedBox(width: 4),
-                                              Expanded(
-                                                child: Text(
-                                                  location,
-                                                  maxLines: 1,
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
-                                                  style: const TextStyle(
-                                                    color: Brand.muted,
-                                                    fontSize: 10,
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ],
-                                        if (categories.isNotEmpty) ...[
-                                          const SizedBox(height: 9),
-                                          Wrap(
-                                            spacing: 5,
-                                            runSpacing: 5,
-                                            children: categories
-                                                .take(3)
-                                                .map(
-                                                  (category) => _SkillTag(
-                                                    label: category,
-                                                  ),
-                                                )
-                                                .toList(),
-                                          ),
-                                        ],
-                                      ],
-                                    ),
-                                  ),
-                                  const SizedBox(width: 5),
-                                  const Icon(
-                                    Icons.arrow_forward_ios_rounded,
-                                    size: 13,
-                                    color: Brand.muted,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      );
-                    }),
-                    ],
-                  ),
-                );
-              },
-            ),
         ],
       ),
     );
