@@ -272,7 +272,7 @@ class _ProgrammesScreenState extends State<ProgrammesScreen> {
                 ),
               ],
             ),
-              ],
+            ),
             ),
           ),
         ],
