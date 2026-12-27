@@ -129,13 +129,13 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.explore_outlined,
                     color: Brand.purpleBright,
                     size: 27,
                   ),
-                  const SizedBox(height: 15),
-                  const Text(
+                  SizedBox(height: 15),
+                  Text(
                     'EXPLORE INSPIRATION',
                     style: TextStyle(
                       color: Brand.purpleBright,
@@ -144,8 +144,8 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                       letterSpacing: 1.8,
                     ),
                   ),
-                  const SizedBox(height: 9),
-                  const Text(
+                  SizedBox(height: 9),
+                  Text(
                     'KEEP EXPLORING. KEEP DISCOVERING. KEEP GROWING.',
                     style: TextStyle(
                       fontSize: 19,
@@ -153,8 +153,8 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                       fontWeight: FontWeight.w900,
                     ),
                   ),
-                  const SizedBox(height: 9),
-                  const Text(
+                  SizedBox(height: 9),
+                  Text(
                     'Every journey begins with curiosity. Discover your '
                     'strengths, embrace your interests and let your talents '
                     'open doors to new possibilities.',
