@@ -105,7 +105,7 @@ class _ProgrammesScreenState extends State<ProgrammesScreen> {
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(17, 12, 17, 32),
+        padding: const EdgeInsets.only(top: 12, bottom: 32),
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(18),
@@ -116,7 +116,7 @@ class _ProgrammesScreenState extends State<ProgrammesScreen> {
                 children: [
                   Image.asset(
                     'assets/images/tacia/programmes/programmes_hero.jpg',
-                    fit: BoxFit.contain,
+                    fit: BoxFit.cover,
                     alignment: Alignment.center,
                   ),
                   const DecoratedBox(
@@ -182,6 +182,11 @@ class _ProgrammesScreenState extends State<ProgrammesScreen> {
           ),
           const SizedBox(height: 22),
 
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 17),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
           const _ProgrammeSectionHeading(
             number: 'EXPLORE',
             title: 'Explore TACIA Information',
@@ -265,6 +270,8 @@ class _ProgrammesScreenState extends State<ProgrammesScreen> {
                     height: 1.6,
                   ),
                 ),
+              ],
+            ),
               ],
             ),
           ),
