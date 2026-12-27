@@ -343,6 +343,76 @@ class _HomeShowcaseState extends State<_HomeShowcase> {
       caption:
           'Connecting people, inspiring ideas and creating opportunities for a brighter future.',
     ),
+    _ShowcaseSlide(
+      asset: 'assets/images/tacia/home/individual_certificate.jpg',
+      eyebrow: 'CELEBRATING PERSONAL ACHIEVEMENT',
+      title: '𝐄𝐯𝐞𝐫𝐲 𝐀𝐜𝐡𝐢𝐞𝐯𝐞𝐦𝐞𝐧𝐭 𝐓𝐞𝐥𝐥𝐬 𝐀 𝐒𝐭𝐨𝐫𝐲.',
+      caption:
+          'Recognising individuals whose dedication and determination turn potential into progress.',
+    ),
+    _ShowcaseSlide(
+      asset: 'assets/images/tacia/home/keynote_speaker.jpg',
+      eyebrow: 'INSPIRING LEADERSHIP',
+      title: '𝐈𝐝𝐞𝐚𝐬 𝐓𝐡𝐚𝐭 𝐈𝐧𝐬𝐩𝐢𝐫𝐞 𝐂𝐡𝐚𝐧𝐠𝐞.',
+      caption:
+          'Sharing knowledge, encouraging confidence and inspiring the next generation of African leaders.',
+    ),
+    _ShowcaseSlide(
+      asset: 'assets/images/tacia/home/outdoor_discussion.jpg',
+      eyebrow: 'LEARNING THROUGH CONNECTION',
+      title: '𝐆𝐫𝐨𝐰𝐢𝐧𝐠 𝐓𝐨𝐠𝐞𝐭𝐡𝐞𝐫.',
+      caption:
+          'Meaningful conversations create room for learning, mentorship and new possibilities.',
+    ),
+    _ShowcaseSlide(
+      asset: 'assets/images/tacia/home/group_certificates.jpg',
+      eyebrow: 'RECOGNISING EXCELLENCE',
+      title: '𝐒𝐮𝐜𝐜𝐞𝐬𝐬 𝐖𝐨𝐫𝐭𝐡 𝐂𝐞𝐥𝐞𝐛𝐫𝐚𝐭𝐢𝐧𝐠.',
+      caption:
+          'Every milestone represents effort, growth and the courage to keep moving forward.',
+    ),
+    _ShowcaseSlide(
+      asset: 'assets/images/tacia/home/certificate_handover.jpg',
+      eyebrow: 'HONOURING DEDICATION',
+      title: '𝐄𝐯𝐞𝐫𝐲 𝐒𝐭𝐞𝐩 𝐃𝐞𝐬𝐞𝐫𝐯𝐞𝐬 𝐑𝐞𝐜𝐨𝐠𝐧𝐢𝐭𝐢𝐨𝐧.',
+      caption:
+          'Celebrating commitment and the people who make meaningful progress possible.',
+    ),
+    _ShowcaseSlide(
+      asset: 'assets/images/tacia/home/outdoor_gathering.jpg',
+      eyebrow: 'A MOVEMENT OF POSSIBILITIES',
+      title: '𝐒𝐭𝐫𝐨𝐧𝐠𝐞𝐫 𝐓𝐡𝐫𝐨𝐮𝐠𝐡 𝐔𝐧𝐢𝐭𝐲.',
+      caption:
+          'Bringing people together around shared dreams, learning and community development.',
+    ),
+    _ShowcaseSlide(
+      asset: 'assets/images/tacia/home/outdoor_team.jpg',
+      eyebrow: 'ONE TEAM, MANY DREAMS',
+      title: '𝐁𝐞𝐥𝐨𝐧𝐠𝐢𝐧𝐠 𝐂𝐫𝐞𝐚𝐭𝐞𝐬 𝐏𝐨𝐬𝐬𝐢𝐛𝐢𝐥𝐢𝐭𝐲.',
+      caption:
+          'A community where people connect, support one another and discover what they can achieve.',
+    ),
+    _ShowcaseSlide(
+      asset: 'assets/images/tacia/home/courtyard_team.jpg',
+      eyebrow: 'TOGETHER WE MAKE A DIFFERENCE',
+      title: '𝐂𝐨𝐦𝐦𝐮𝐧𝐢𝐭𝐲 𝐈𝐬 𝐎𝐮𝐫 𝐒𝐭𝐫𝐞𝐧𝐠𝐭𝐡.',
+      caption:
+          'Shared experiences build lasting connections and create opportunities for everyone to grow.',
+    ),
+    _ShowcaseSlide(
+      asset: 'assets/images/tacia/home/mentoring_circle.jpg',
+      eyebrow: 'MENTORSHIP AND GUIDANCE',
+      title: '𝐆𝐮𝐢𝐝𝐚𝐧𝐜𝐞 𝐎𝐩𝐞𝐧𝐬 𝐍𝐞𝐰 𝐏𝐚𝐭𝐡𝐬.',
+      caption:
+          'Listening, sharing experience and encouraging one another helps talent reach its potential.',
+    ),
+    _ShowcaseSlide(
+      asset: 'assets/images/tacia/home/team_consultation.jpg',
+      eyebrow: 'PLANNING A BRIGHTER FUTURE',
+      title: '𝐁𝐢𝐠 𝐃𝐫𝐞𝐚𝐦𝐬 𝐁𝐞𝐠𝐢𝐧 𝐓𝐨𝐠𝐞𝐭𝐡𝐞𝐫.',
+      caption:
+          'Collaboration, thoughtful planning and shared purpose turn ideas into meaningful action.',
+    ),
   ];
 
   Timer? _rotationTimer;
