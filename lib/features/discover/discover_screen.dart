@@ -171,8 +171,8 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                     fontWeight: FontWeight.w900,
                   ),
                 ),
-                const Spacer(),
-                const Text(
+                Spacer(),
+                Text(
                   '10 pathways',
                   style: TextStyle(
                     color: Brand.muted,
