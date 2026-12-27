@@ -15,6 +15,7 @@ class AppServices {
   static CollectionReference<Map<String, dynamic>> get talents => db.collection('talents');
   static CollectionReference<Map<String, dynamic>> get events => db.collection('events');
   static CollectionReference<Map<String, dynamic>> get opportunities => db.collection('opportunities');
+  static CollectionReference<Map<String, dynamic>> get announcements => db.collection('announcements');
   static CollectionReference<Map<String, dynamic>> get posts => db.collection('community_posts');
   static CollectionReference<Map<String, dynamic>> get programmes => db.collection('programmes');
 

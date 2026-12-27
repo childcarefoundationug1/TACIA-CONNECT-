@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 import '../../core/brand.dart';
 import '../../core/firebase_services.dart';
 import '../about/about_screen.dart';
-import '../admin/admin_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, this.onOpenProfile, this.onOpenJoin, this.onOpenExplore, this.onOpenProgrammes, this.onOpenCommunity});
@@ -23,17 +22,8 @@ class HomeScreen extends StatelessWidget {
     if (user == null) return const Scaffold(body: Center(child: Text('Sign in to continue.')));
     return Scaffold(
       appBar: AppBar(
-        title: const Text('TACIA CONNECT', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: .45)),
+        title: const Text('TACIA APP', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: .45)),
         actions: [
-          _HiddenAdminTapTarget(
-            onAuthorized: () {
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const AdminScreen(),
-                ),
-              );
-            },
-          ),
           IconButton(tooltip: 'About TACIA', onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AboutScreen())), icon: const Icon(Icons.info_outline)),
         ],
       ),
@@ -786,74 +776,4 @@ class _ActionTile extends StatelessWidget {
           ),
         ),
       );
-}
-
-class _HiddenAdminTapTarget extends StatefulWidget {
-  const _HiddenAdminTapTarget({required this.onAuthorized});
-
-  final VoidCallback onAuthorized;
-
-  @override
-  State<_HiddenAdminTapTarget> createState() => _HiddenAdminTapTargetState();
-}
-
-class _HiddenAdminTapTargetState extends State<_HiddenAdminTapTarget> {
-  Timer? _resetTimer;
-  int _tapCount = 0;
-  bool _checkingAccess = false;
-
-  void _handleTap() {
-    _resetTimer?.cancel();
-    _tapCount++;
-
-    if (_tapCount < 5) {
-      _resetTimer = Timer(const Duration(seconds: 2), () {
-        _tapCount = 0;
-      });
-      return;
-    }
-
-    _tapCount = 0;
-
-    if (_checkingAccess) return;
-
-    _resetTimer?.cancel();
-    _openAdministrator();
-  }
-
-  Future<void> _openAdministrator() async {
-    _checkingAccess = true;
-
-    try {
-      final authorised = await AppServices.isAdministrator();
-
-      if (!mounted) return;
-
-      if (authorised) {
-        widget.onAuthorized();
-      }
-    } catch (_) {
-      // Keep the hidden entrance silent if access verification fails.
-    } finally {
-      _checkingAccess = false;
-    }
-  }
-
-  @override
-  void dispose() {
-    _resetTimer?.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: _handleTap,
-      child: const SizedBox(
-        width: 48,
-        height: kToolbarHeight,
-      ),
-    );
-  }
 }

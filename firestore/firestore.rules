@@ -182,5 +182,91 @@ service cloud.firestore {
 
       allow delete: if (signedIn() && resource.data.uid == request.auth.uid) || isAdmin();
     }
+    // Official TACIA announcements.
+    // Members can read published notices; only trusted administrators can manage them.
+    match /announcements/{announcementId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.status == 'published');
+
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasAll([
+          'title', 'description', 'category', 'status', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'title', 'description', 'category', 'status', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 3
+        && request.resource.data.title.size() <= 150
+        && request.resource.data.description is string
+        && request.resource.data.description.size() > 0
+        && request.resource.data.description.size() <= 5000
+        && request.resource.data.category in [
+          'GENERAL NOTICE',
+          'PROGRAMME NEWS',
+          'OPPORTUNITY NOTICE',
+          'ORGANISATIONAL UPDATE',
+          'SCHEDULE CHANGE'
+        ]
+        && request.resource.data.status == 'published'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update, delete: if isAdmin();
+    }
+
+    // TACIA community applications: applicants can create and read only their own records.
+    // Only users with the trusted Firebase custom claim admin=true can review applications.
+    match /tacia_applications/{applicationId} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasAll([
+          'uid', 'applicationType', 'fullName', 'email', 'phone', 'location',
+          'organisation', 'experience', 'motivation', 'privacyConsent', 'status', 'createdAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'uid', 'applicationType', 'fullName', 'email', 'phone', 'location',
+          'organisation', 'experience', 'motivation', 'privacyConsent', 'status', 'createdAt'
+        ])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.applicationType in ['participant', 'mentor', 'volunteer', 'partner', 'sponsor', 'club']
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() >= 2
+        && request.resource.data.fullName.size() <= 100
+        && request.resource.data.email is string
+        && request.resource.data.email.size() >= 5
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 5
+        && request.resource.data.phone.size() <= 40
+        && request.resource.data.location is string
+        && request.resource.data.location.size() <= 120
+        && request.resource.data.organisation is string
+        && request.resource.data.organisation.size() <= 150
+        && request.resource.data.experience is string
+        && request.resource.data.experience.size() <= 1000
+        && request.resource.data.motivation is string
+        && request.resource.data.motivation.size() > 0
+        && request.resource.data.motivation.size() <= 1500
+        && request.resource.data.privacyConsent == true
+        && request.resource.data.status == 'submitted'
+        && request.resource.data.createdAt == request.time;
+
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status', 'reviewedAt', 'reviewNote'
+        ])
+        && request.resource.data.status in [
+          'submitted', 'under_review', 'more_information_required',
+          'shortlisted', 'approved', 'declined'
+        ]
+        && request.resource.data.reviewedAt == request.time
+        && request.resource.data.reviewNote is string
+        && request.resource.data.reviewNote.size() <= 1000;
+
+      allow delete: if false;
+    }
+
   }
 }

@@ -338,7 +338,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                 ),
                                 const SizedBox(height: 17),
                                 const Text(
-                                  'TACIA CONNECT',
+                                  'TACIA APP',
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     color: Color(0xFFF7F2FF),

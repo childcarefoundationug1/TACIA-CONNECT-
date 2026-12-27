@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/brand.dart';
 import '../../core/firebase_services.dart';
-import '../join/join_tacia_screen.dart';
+import 'admin_tacia_applications_screen.dart';
 import '../programmes/programme_data.dart';
 
 class AdminScreen extends StatefulWidget {
@@ -26,6 +26,9 @@ class _AdminScreenState extends State<AdminScreen> {
   final _opportunityDescription = TextEditingController();
   final _opportunityDeadline = TextEditingController();
   final _opportunityCategory = TextEditingController();
+  final _announcementTitle = TextEditingController();
+  final _announcementDescription = TextEditingController();
+  String _announcementCategory = 'GENERAL NOTICE';
   DateTime? _eventDate;
   DateTime? _eventEndDate;
   bool _busy = false;
@@ -111,6 +114,32 @@ class _AdminScreenState extends State<AdminScreen> {
     _opportunityDescription.clear();
     _opportunityDeadline.clear();
     _opportunityCategory.clear();
+  }
+
+  Future<void> _createAnnouncement() async {
+    if (_announcementTitle.text.trim().length < 3 ||
+        _announcementDescription.text.trim().isEmpty ||
+        _busy) {
+      _message('Enter an announcement title and description.');
+      return;
+    }
+
+    final published = await _runAdminAction(
+      () => AppServices.announcements.add({
+        'title': _announcementTitle.text.trim(),
+        'description': _announcementDescription.text.trim(),
+        'category': _announcementCategory,
+        'status': 'published',
+        'createdAt': FieldValue.serverTimestamp(),
+        'updatedAt': FieldValue.serverTimestamp(),
+      }),
+    );
+
+    if (!published || !mounted) return;
+
+    _announcementTitle.clear();
+    _announcementDescription.clear();
+    setState(() => _announcementCategory = 'GENERAL NOTICE');
   }
 
   Future<bool> _runAdminAction<T>(Future<T> Function() action) async {
@@ -738,6 +767,8 @@ class _AdminScreenState extends State<AdminScreen> {
     _opportunityDescription.dispose();
     _opportunityDeadline.dispose();
     _opportunityCategory.dispose();
+    _announcementTitle.dispose();
+    _announcementDescription.dispose();
     super.dispose();
   }
 
@@ -1734,8 +1765,8 @@ class _AdminScreenState extends State<AdminScreen> {
                   ),
                   const SizedBox(height: 7),
                   const Text(
-                    'Publish opportunities and events, review applications, '
-                    'and oversee community activity from one central workspace.',
+                    'Publish official announcements, opportunities and events, '
+                    'review applications, and oversee community activity.',
                     style: TextStyle(
                       color: Brand.muted,
                       fontSize: 12,
@@ -1852,6 +1883,63 @@ class _AdminScreenState extends State<AdminScreen> {
             _input(_opportunityCategory, 'Opportunity category'),
             _input(_opportunityDeadline, 'Deadline (e.g. 15 March 2027)'),
             FilledButton.tonal(onPressed: _busy ? null : _createOpportunity, child: const Text('Publish opportunity')),
+            const SizedBox(height: 24),
+            const Divider(height: 36),
+            const Text(
+              'ANNOUNCEMENT MANAGEMENT',
+              style: TextStyle(
+                fontSize: 11,
+                color: Brand.purpleBright,
+                fontWeight: FontWeight.w900,
+                letterSpacing: 1.2,
+              ),
+            ),
+            const SizedBox(height: 10),
+            const Text(
+              'Publish an official announcement',
+              style: TextStyle(
+                fontSize: 19,
+                color: Brand.text,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+            const SizedBox(height: 12),
+            _input(_announcementTitle, 'Announcement title'),
+            _input(_announcementDescription, 'Announcement message', lines: 5),
+            DropdownButtonFormField<String>(
+              value: _announcementCategory,
+              decoration: const InputDecoration(
+                labelText: 'Announcement category',
+              ),
+              items: const [
+                'GENERAL NOTICE',
+                'PROGRAMME NEWS',
+                'OPPORTUNITY NOTICE',
+                'ORGANISATIONAL UPDATE',
+                'SCHEDULE CHANGE',
+              ].map((category) {
+                return DropdownMenuItem<String>(
+                  value: category,
+                  child: Text(category),
+                );
+              }).toList(),
+              onChanged: _busy
+                  ? null
+                  : (value) {
+                      if (value != null) {
+                        setState(() => _announcementCategory = value);
+                      }
+                    },
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: _busy ? null : _createAnnouncement,
+                icon: const Icon(Icons.campaign_outlined),
+                label: const Text('Publish announcement'),
+              ),
+            ),
             const SizedBox(height: 24),
             _opportunityManagementSection(),
             _talentManagementSection(),

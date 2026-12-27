@@ -98,7 +98,7 @@ class _TaciaNavigationDock extends StatelessWidget {
   static const List<_DockItem> _items = [
     _DockItem(Icons.home_outlined, Icons.home_rounded, 'HOME'),
     _DockItem(Icons.explore_outlined, Icons.explore_rounded, 'EXPLORE'),
-    _DockItem(Icons.grid_view_outlined, Icons.grid_view_rounded, 'PROGRAMMES'),
+    _DockItem(Icons.grid_view_outlined, Icons.grid_view_rounded, 'TACIA HUB'),
     _DockItem(Icons.groups_outlined, Icons.groups_rounded, 'COMMUNITY'),
     _DockItem(
       Icons.account_circle_outlined,

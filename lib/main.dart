@@ -22,7 +22,7 @@ class TaciaConnectApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: 'TACIA CONNECT',
+    title: 'TACIA APP',
     debugShowCheckedModeBanner: false,
     theme: Brand.theme(),
     home: firebaseReady ? const SplashScreen(next: AuthGate()) : const SetupRequiredScreen(),
@@ -60,7 +60,7 @@ class SetupRequiredScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
-          const Text('TACIA CONNECT', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Brand.deepPurple)),
+          const Text('TACIA APP', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, color: Brand.deepPurple)),
           const SizedBox(height: 10),
           const Text('Firebase configuration is required before account, talent, event and community services can start. Add the Android Firebase configuration and deploy the included security rules.', textAlign: TextAlign.center, style: TextStyle(color: Brand.muted, height: 1.5)),
         ]),
